@@ -488,6 +488,7 @@
     <script>
         // Konstanta & State
         const STORAGE_KEY = 'dijual_roomah_properties_v2';
+        const FIREBASE_DB_URL = 'https://dijual-roomah-default-rtdb.asia-southeast1.firebasedatabase.app/properties.json';
         const ADMIN_PASSWORD = '120553';
         let isAdmin = false;
         let pendingDeleteId = null;
@@ -607,8 +608,34 @@
 
         let properties = [];
 
-        // Inisialisasi Data dari localStorage
-        function loadProperties() {
+        // Inisialisasi Data dari Firebase Realtime Database (fallback ke localStorage)
+        async function loadProperties() {
+            try {
+                const res = await fetch(FIREBASE_DB_URL);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data)) {
+                        properties = data;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+                        renderProperties();
+                        return;
+                    } else if (data && typeof data === 'object') {
+                        properties = Object.values(data);
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+                        renderProperties();
+                        return;
+                    } else if (data === null) {
+                        // Database Firebase masih kosong: isi dengan data contoh bawaan
+                        properties = [...defaultProperties];
+                        await saveToStorage();
+                        renderProperties();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal terhubung ke Firebase, menggunakan data lokal:', err);
+            }
+
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
                 try {
@@ -618,17 +645,30 @@
                 }
             } else {
                 properties = [...defaultProperties];
-                saveToStorage();
             }
+            renderProperties();
         }
 
-        function saveToStorage() {
+        async function saveToStorage() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+            } catch (e) {
+                console.warn('Peringatan localStorage penuh:', e);
+            }
+
+            try {
+                const res = await fetch(FIREBASE_DB_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(properties)
+                });
+                if (!res.ok) {
+                    throw new Error('HTTP ' + res.status);
+                }
                 return true;
             } catch (e) {
-                console.error('Gagal menyimpan ke localStorage:', e);
-                showToast('Memori penyimpanan browser penuh! Gunakan foto lebih kecil atau URL gambar.', 'info');
+                console.error('Gagal menyimpan ke Firebase:', e);
+                showToast('Gagal menyimpan ke server Firebase. Cek koneksi atau Rules database.', 'info');
                 return false;
             }
         }
@@ -1078,7 +1118,7 @@
             document.getElementById('propertyFormModal').classList.remove('hidden');
         }
 
-        function saveProperty(e) {
+        async function saveProperty(e) {
             e.preventDefault();
             const id = document.getElementById('propId').value;
             const type = document.getElementById('propType').value;
@@ -1116,18 +1156,18 @@
                 properties.unshift(newData);
             }
 
-            if (saveToStorage()) {
-                showToast(id ? 'Data properti berhasil diperbarui!' : 'Properti baru berhasil ditambahkan!', 'success');
+            if (await saveToStorage()) {
+                showToast(id ? 'Data properti berhasil diperbarui di Firebase!' : 'Properti baru berhasil tayang untuk semua!', 'success');
                 closePropertyForm();
                 renderProperties();
             }
         }
 
-        function toggleSoldStatus(id) {
+        async function toggleSoldStatus(id) {
             const idx = properties.findIndex(item => item.id === id);
             if (idx === -1) return;
             properties[idx].sold = !properties[idx].sold;
-            saveToStorage();
+            await saveToStorage();
             renderProperties();
             showToast(properties[idx].sold ? 'Properti ditandai TERJUAL!' : 'Status TERJUAL dibatalkan.', 'success');
         }
@@ -1143,10 +1183,10 @@
             document.getElementById('deleteModal').classList.add('hidden');
         }
 
-        function confirmDeleteProperty() {
+        async function confirmDeleteProperty() {
             if (!pendingDeleteId) return;
             properties = properties.filter(item => item.id !== pendingDeleteId);
-            saveToStorage();
+            await saveToStorage();
             closeDeleteModal();
             renderProperties();
             showToast('Properti telah dihapus dari katalog.', 'success');
@@ -1186,7 +1226,6 @@
 
         // Jalankan saat halaman siap
         loadProperties();
-        renderProperties();
     </script>
 </body>
 </html>

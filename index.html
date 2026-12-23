@@ -346,15 +346,8 @@
                         <select id="propArea" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
                             <option value="Semarang Kota">Semarang Kota</option>
                             <option value="Semarang Timur">Semarang Timur</option>
-                            <option value="Semarang Barat">Semarang Barat</option>
-                            <option value="Semarang Selatan">Semarang Selatan</option>
-                            <option value="Semarang Atas">Semarang Atas</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Opsi Pembayaran, Kondisi & Status TERJUAL -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <!-- Opsi Pembayaran, Kondisi, Sertifikat & Status TERJUAL -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Pembayaran *</label>
                         <div class="flex items-center gap-4 pt-1">
@@ -374,6 +367,13 @@
                             <option value="Baru">Baru</option>
                             <option value="Inden">Inden</option>
                             <option value="Second">Second</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sertifikat *</label>
+                        <select id="propCertificate" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
+                            <option value="SHM">SHM</option>
+                            <option value="SHGB">SHGB</option>
                         </select>
                     </div>
                     <div>
@@ -614,7 +614,14 @@
         }
 
         function saveToStorage() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+                return true;
+            } catch (e) {
+                console.error('Gagal menyimpan ke localStorage:', e);
+                showToast('Memori penyimpanan browser penuh! Gunakan foto lebih kecil atau URL gambar.', 'info');
+                return false;
+            }
         }
 
         // Format Rupiah Ringkas & Menarik (Rp 450 Juta / Rp 1,5 M)
@@ -762,6 +769,7 @@
                             </div>
                         </div>
                         <div class="absolute bottom-3 right-3 flex flex-wrap gap-1 z-20">
+                            <span class="px-2 py-1 rounded-md text-[11px] font-bold shadow-sm bg-navy-900/90 text-white border border-white/20">${p.certificate || 'SHM'}</span>
                             <span class="px-2.5 py-1 rounded-md text-[11px] font-bold shadow-sm ${pPayments.includes('KPR') && !pPayments.includes('Cash') ? 'bg-blue-600 text-white' : (paymentBadgeLabel === 'Cash/KPR' ? 'bg-amber-500 text-navy-950' : 'bg-emerald-600 text-white')}">${paymentBadgeLabel}</span>
                         </div>
                     </div>
@@ -853,6 +861,7 @@
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <span class="px-3 py-1 rounded-lg text-xs font-bold ${getTypeBadgeClass(p.type)}">${p.type}</span>
                         <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">${p.area}</span>
+                        <span class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white">${p.certificate || 'SHM'}</span>
                         ${showCondition ? `<span class="px-3 py-1 rounded-lg text-xs font-bold ${getConditionBadgeClass(p.condition)}">${p.condition}</span>` : ''}
                         ${pPayments.map(pay => `<span class="px-3 py-1 rounded-lg text-xs font-bold ${pay === 'KPR' ? 'bg-blue-600 text-white' : 'bg-emerald-600 text-white'}">${pay}</span>`).join('')}
                         <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">Range: ${p.priceRange}</span>
@@ -975,9 +984,26 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(evt) {
-                uploadedImageDataUrl = evt.target.result;
-                document.getElementById('previewImgEl').src = uploadedImageDataUrl;
-                document.getElementById('imageUploadPreview').classList.remove('hidden');
+                const img = new Image();
+                img.onload = function() {
+                    // Kompresi gambar agar hemat ruang localStorage (bisa simpan banyak produk)
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 800;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    uploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('previewImgEl').src = uploadedImageDataUrl;
+                    document.getElementById('imageUploadPreview').classList.remove('hidden');
+                };
+                img.src = evt.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -993,6 +1019,7 @@
             document.getElementById('propId').value = '';
             document.getElementById('payCash').checked = true;
             document.getElementById('payKPR').checked = false;
+            document.getElementById('propCertificate').value = 'SHM';
             document.getElementById('propStatus').value = 'Tersedia';
             clearUploadedImage();
             toggleConditionField();
@@ -1019,6 +1046,7 @@
             document.getElementById('payCash').checked = pPayments.includes('Cash');
             document.getElementById('payKPR').checked = pPayments.includes('KPR');
             document.getElementById('propCondition').value = p.condition || 'Baru';
+            document.getElementById('propCertificate').value = p.certificate || 'SHM';
             document.getElementById('propStatus').value = p.sold ? 'TERJUAL' : 'Tersedia';
             document.getElementById('propLT').value = p.lt || '';
             document.getElementById('propLB').value = p.lb || '';
@@ -1061,6 +1089,7 @@
                 priceRange: document.getElementById('propPriceRange').value || calculatePriceRange(Number(document.getElementById('propPrice').value)),
                 payment: selectedPayments,
                 condition: (type === 'Rumah Tinggal' || type === 'Rumah Kos') ? document.getElementById('propCondition').value : '',
+                certificate: document.getElementById('propCertificate').value || 'SHM',
                 sold: document.getElementById('propStatus').value === 'TERJUAL',
                 lt: Number(document.getElementById('propLT').value) || 0,
                 lb: Number(document.getElementById('propLB').value) || 0,
@@ -1074,15 +1103,15 @@
             if (id) {
                 const idx = properties.findIndex(item => item.id === id);
                 if (idx !== -1) properties[idx] = newData;
-                showToast('Data properti berhasil diperbarui!', 'success');
             } else {
                 properties.unshift(newData);
-                showToast('Properti baru berhasil ditambahkan!', 'success');
             }
 
-            saveToStorage();
-            closePropertyForm();
-            renderProperties();
+            if (saveToStorage()) {
+                showToast(id ? 'Data properti berhasil diperbarui!' : 'Properti baru berhasil ditambahkan!', 'success');
+                closePropertyForm();
+                renderProperties();
+            }
         }
 
         function toggleSoldStatus(id) {

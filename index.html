@@ -313,152 +313,154 @@
     </div>
 
     <!-- Modal Form Tambah / Edit Properti (Khusus Admin) -->
-    <div id="propertyFormModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl modal-animate relative my-8">
-            <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
-                <h3 id="formModalTitle" class="text-xl font-bold text-navy-900">Tambah Properti Baru</h3>
-                <button onclick="closePropertyForm()" class="text-slate-400 hover:text-slate-700 transition">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-            <form id="propertyForm" onsubmit="saveProperty(event)" class="space-y-4">
-                <input type="hidden" id="propId">
-                <input type="hidden" id="propPriceRange">
-                
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Judul Properti *</label>
-                    <input type="text" id="propTitle" required placeholder="Contoh: Rumah Minimalis 2 Lantai Dekat Undip Tembalang"
-                        class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+    <div id="propertyFormModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm p-4">
+        <div class="flex min-h-full items-center justify-center">
+            <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl modal-animate relative my-4 max-h-[92vh] overflow-y-auto">
+                <div class="flex justify-between items-center pb-4 border-b border-slate-100 mb-5 sticky top-0 bg-white z-10">
+                    <h3 id="formModalTitle" class="text-xl font-bold text-navy-900">Tambah Properti Baru</h3>
+                    <button type="button" onclick="closePropertyForm()" class="text-slate-400 hover:text-slate-700 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <form id="propertyForm" onsubmit="saveProperty(event)" class="space-y-4">
+                    <input type="hidden" id="propId">
+                    <input type="hidden" id="propPriceRange">
+                    
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Jenis Properti *</label>
-                        <select id="propType" required onchange="toggleConditionField()" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
-                            <option value="Tanah">Tanah</option>
-                            <option value="Rumah Tinggal">Rumah Tinggal</option>
-                            <option value="Rumah Kos">Rumah Kos</option>
-                            <option value="Kontrakan">Kontrakan</option>
-                        </select>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Judul Properti *</label>
+                        <input type="text" id="propTitle" required placeholder="Contoh: Rumah Minimalis 2 Lantai Dekat Undip Tembalang"
+                            class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Area Semarang *</label>
-                        <select id="propArea" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
-                            <option value="Semarang Kota">Semarang Kota</option>
-                            <option value="Semarang Timur">Semarang Timur</option>
-                            <option value="Semarang Barat">Semarang Barat</option>
-                            <option value="Semarang Tengah">Semarang Tengah</option>
-                            <option value="Semarang Atas">Semarang Atas</option>
-                        </select>
-                    </div>
-                </div>
 
-                <!-- Opsi Pembayaran, Kondisi, Sertifikat & Status TERJUAL -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Pembayaran *</label>
-                        <div class="flex items-center gap-4 pt-1">
-                            <label class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="payCash" value="Cash" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500">
-                                <span>Cash</span>
-                            </label>
-                            <label class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="payKPR" value="KPR" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500">
-                                <span>KPR</span>
-                            </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Jenis Properti *</label>
+                            <select id="propType" required onchange="toggleConditionField()" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
+                                <option value="Tanah">Tanah</option>
+                                <option value="Rumah Tinggal">Rumah Tinggal</option>
+                                <option value="Rumah Kos">Rumah Kos</option>
+                                <option value="Kontrakan">Kontrakan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Area Semarang *</label>
+                            <select id="propArea" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
+                                <option value="Semarang Kota">Semarang Kota</option>
+                                <option value="Semarang Timur">Semarang Timur</option>
+                                <option value="Semarang Barat">Semarang Barat</option>
+                                <option value="Semarang Tengah">Semarang Tengah</option>
+                                <option value="Semarang Atas">Semarang Atas</option>
+                            </select>
                         </div>
                     </div>
-                    <div id="conditionFieldWrapper" class="hidden">
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kondisi *</label>
-                        <select id="propCondition" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
-                            <option value="Baru">Baru</option>
-                            <option value="Inden">Inden</option>
-                            <option value="Second">Second</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sertifikat *</label>
-                        <select id="propCertificate" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
-                            <option value="SHM">SHM</option>
-                            <option value="SHGB">SHGB</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Ketersediaan</label>
-                        <select id="propStatus" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
-                            <option value="Tersedia">Tersedia</option>
-                            <option value="TERJUAL">TERJUAL</option>
-                        </select>
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Harga (Rupiah penuh) *</label>
-                        <input type="number" id="propPrice" required min="1" placeholder="Contoh: 650000000" oninput="autoUpdatePriceRange()"
-                            class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <p id="pricePreview" class="text-xs text-emerald-600 font-semibold mt-1"></p>
+                    <!-- Opsi Pembayaran, Kondisi, Sertifikat & Status TERJUAL -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Pembayaran *</label>
+                            <div class="flex items-center gap-4 pt-1">
+                                <label class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="payCash" value="Cash" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500">
+                                    <span>Cash</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="payKPR" value="KPR" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500">
+                                    <span>KPR</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="conditionFieldWrapper" class="hidden">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kondisi *</label>
+                            <select id="propCondition" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
+                                <option value="Baru">Baru</option>
+                                <option value="Inden">Inden</option>
+                                <option value="Second">Second</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sertifikat *</label>
+                            <select id="propCertificate" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
+                                <option value="SHM">SHM</option>
+                                <option value="SHGB">SHGB</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Status Ketersediaan</label>
+                            <select id="propStatus" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">
+                                <option value="Tersedia">Tersedia</option>
+                                <option value="TERJUAL">TERJUAL</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Upload Foto atau URL Gambar (Opsional)</label>
-                        <div class="space-y-2">
-                            <input type="file" id="propImageFile" accept="image/*" onchange="handleImageUpload(event)"
-                                class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer border border-slate-300 rounded-xl p-1.5 bg-slate-50">
-                            <input type="url" id="propImage" placeholder="Atau tempel URL foto https://... (kosongkan untuk ilustrasi otomatis)"
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Harga (Rupiah penuh) *</label>
+                            <input type="number" id="propPrice" required min="1" placeholder="Contoh: 650000000" oninput="autoUpdatePriceRange()"
                                 class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <div id="imageUploadPreview" class="hidden flex items-center gap-3 p-2 bg-emerald-50 border border-emerald-200 rounded-lg">
-                                <img id="previewImgEl" src="" alt="Preview" class="w-16 h-12 object-cover rounded">
-                                <span class="text-xs text-emerald-700 font-medium flex-grow">Foto berhasil dimuat dan siap disimpan.</span>
-                                <button type="button" onclick="clearUploadedImage()" class="text-xs text-red-600 font-semibold hover:underline px-2">Hapus</button>
+                            <p id="pricePreview" class="text-xs text-emerald-600 font-semibold mt-1"></p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Upload Foto atau URL Gambar (Opsional)</label>
+                            <div class="space-y-2">
+                                <input type="file" id="propImageFile" accept="image/*" onchange="handleImageUpload(event)"
+                                    class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer border border-slate-300 rounded-xl p-1.5 bg-slate-50">
+                                <input type="url" id="propImage" placeholder="Atau tempel URL foto https://..."
+                                    class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <div id="imageUploadPreview" class="hidden flex items-center gap-3 p-2 bg-emerald-50 border border-emerald-200 rounded-lg">
+                                    <img id="previewImgEl" src="" alt="Preview" class="w-16 h-12 object-cover rounded shrink-0">
+                                    <span class="text-xs text-emerald-700 font-medium flex-grow">Foto berhasil dimuat dan siap disimpan.</span>
+                                    <button type="button" onclick="clearUploadedImage()" class="text-xs text-red-600 font-semibold hover:underline px-2 shrink-0">Hapus</button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Luas Tanah (m²)</label>
-                        <input type="number" id="propLT" min="0" placeholder="120"
-                            class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Luas Tanah (m²)</label>
+                            <input type="number" id="propLT" min="0" placeholder="120"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Luas Bangunan (m²)</label>
+                            <input type="number" id="propLB" min="0" placeholder="90"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kamar Tidur</label>
+                            <input type="number" id="propKT" min="0" placeholder="3"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kamar Mandi</label>
+                            <input type="number" id="propKM" min="0" placeholder="2"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Luas Bangunan (m²)</label>
-                        <input type="number" id="propLB" min="0" placeholder="90"
-                            class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kamar Tidur</label>
-                        <input type="number" id="propKT" min="0" placeholder="3"
-                            class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kamar Mandi</label>
-                        <input type="number" id="propKM" min="0" placeholder="2"
-                            class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    </div>
-                </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Alamat / Lokasi Spesifik *</label>
-                    <input type="text" id="propLocation" required placeholder="Contoh: Jl. Sirojudin, Tembalang, Semarang"
-                        class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Alamat / Lokasi Spesifik *</label>
+                        <input type="text" id="propLocation" required placeholder="Contoh: Jl. Sirojudin, Tembalang, Semarang"
+                            class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Deskripsi Lengkap *</label>
-                    <textarea id="propDesc" rows="3" required placeholder="Tuliskan keunggulan, akses jalan, sertifikat (SHM/HGB), dll."
-                        class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
-                </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Deskripsi Lengkap *</label>
+                        <textarea id="propDesc" rows="3" required placeholder="Tuliskan keunggulan, akses jalan, sertifikat (SHM/HGB), dll."
+                            class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
 
-                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                    <button type="button" onclick="closePropertyForm()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
-                        Batal
-                    </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow transition">
-                        Simpan Properti
-                    </button>
-                </div>
-            </form>
+                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                        <button type="button" onclick="closePropertyForm()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow transition">
+                            Simpan Properti
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 

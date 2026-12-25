@@ -69,11 +69,39 @@
             <div class="flex justify-between items-center h-20">
                 <a href="#" class="flex items-center gap-3 group">
                     <div class="w-12 h-12 rounded-xl overflow-hidden shadow-lg shadow-black/20 group-hover:scale-105 transition-transform bg-gold-500 flex items-center justify-center">
-                        <img src="logo dijual roomah_2.webp" alt="Logo DIJUAL ROOMAH" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <svg viewBox="0 0 100 100" class="hidden w-full h-full p-1" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M50 8 L90 44 L80 44 L80 86 C80 89 78 91 75 91 L58 91 L58 72 C58 67 54 63 50 63 C46 63 42 67 42 72 L42 91 L25 91 C22 91 20 89 20 86 L20 44 L10 44 Z" fill="#0D4A2E" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-                            <text x="50" y="54" text-anchor="middle" fill="#F4B81D" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">DIJUAL</text>
-                            <text x="50" y="70" text-anchor="middle" fill="#F4B81D" font-family="Inter, sans-serif" font-weight="900" font-size="12" letter-spacing="0.5">ROOMAH</text>
+                        <!-- Logo Vektor SVG Tertanam (Sama persis di pratinjau & GitHub) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="logoBgGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F7C229"/>
+                                    <stop offset="100%" stop-color="#EBA811"/>
+                                </linearGradient>
+                                <clipPath id="logoBgClipHeader">
+                                    <rect width="512" height="512" rx="48" ry="48"/>
+                                </clipPath>
+                            </defs>
+                            <rect width="512" height="512" rx="48" ry="48" fill="url(#logoBgGradHeader)"/>
+                            <g clip-path="url(#logoBgClipHeader)" fill="none" stroke="#DF9B0B" stroke-width="5" opacity="0.45">
+                                <path d="M-20,60 Q140,10 260,80 T540,40"/>
+                                <path d="M-20,120 Q140,70 260,140 T540,100"/>
+                                <path d="M-20,180 Q140,130 260,200 T540,160"/>
+                                <path d="M-20,240 Q140,190 260,260 T540,220"/>
+                                <path d="M-20,300 Q140,250 260,320 T540,280"/>
+                                <path d="M-20,360 Q140,310 260,380 T540,340"/>
+                                <path d="M-20,420 Q140,370 260,440 T540,400"/>
+                                <path d="M-20,480 Q140,430 260,500 T540,460"/>
+                            </g>
+                            <path d="M256 76 L456 238 L442 256 L418 236 L418 414 C418 432 404 446 386 446 L296 446 L296 368 C296 346 278 328 256 328 C234 328 216 346 216 368 L216 446 L126 446 C108 446 94 432 94 414 L94 236 L70 256 L56 238 Z"
+                                  fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+                            <path d="M256 76 L456 238 L442 256 L418 236 L418 414 C418 432 404 446 386 446 L296 446 L296 368 C296 346 278 328 256 328 C234 328 216 346 216 368 L216 446 L126 446 C108 446 94 432 94 414 L94 236 L70 256 L56 238 Z"
+                                  fill="#0D4A2E" stroke="#0D4A2E" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M116 214 L256 102 L396 214" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="256" y="256" text-anchor="middle" fill="#F7C229"
+                                  font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="84" letter-spacing="-3"
+                                  transform="scale(0.95, 1.08) translate(13, -18)">DIJUAL</text>
+                            <text x="256" y="340" text-anchor="middle" fill="#F7C229"
+                                  font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="72" letter-spacing="-2"
+                                  transform="scale(0.92, 1.15) translate(22, -40)">ROOMAH</text>
                         </svg>
                     </div>
                     <div class="flex flex-col">
@@ -186,6 +214,24 @@
 
     <!-- Katalog / Grid Properti -->
     <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow w-full">
+        <!-- Section 4 Listing Teratas: TERBAIK UNTUK ANDA -->
+        <section id="featuredSection" class="hidden mb-10 sm:mb-14">
+            <div class="flex items-center justify-between mb-4 sm:mb-6">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-navy-900 text-gold-400 shadow-md">
+                        <i class="fa-solid fa-star text-sm sm:text-lg"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-navy-900 tracking-tight leading-none">TERBAIK UNTUK ANDA</h2>
+                        <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Pilihan unggulan kurasi DIJUAL ROOMAH</p>
+                    </div>
+                </div>
+                <span id="featuredCountBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-navy-900 border border-gold-500/40">0 / 4 Terpilih</span>
+            </div>
+            <div id="featuredGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+            <div class="mt-8 sm:mt-10 border-b border-slate-200"></div>
+        </section>
+
         <div id="propertyGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8"></div>
 
         <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
@@ -207,11 +253,39 @@
                 <div>
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-11 h-11 rounded-xl overflow-hidden bg-gold-500 flex items-center justify-center">
-                            <img src="logo dijual roomah_2.webp" alt="Logo DIJUAL ROOMAH" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                            <svg viewBox="0 0 100 100" class="hidden w-full h-full p-1" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M50 8 L90 44 L80 44 L80 86 C80 89 78 91 75 91 L58 91 L58 72 C58 67 54 63 50 63 C46 63 42 67 42 72 L42 91 L25 91 C22 91 20 89 20 86 L20 44 L10 44 Z" fill="#0D4A2E" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-                                <text x="50" y="54" text-anchor="middle" fill="#F4B81D" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">DIJUAL</text>
-                                <text x="50" y="70" text-anchor="middle" fill="#F4B81D" font-family="Inter, sans-serif" font-weight="900" font-size="12" letter-spacing="0.5">ROOMAH</text>
+                            <!-- Logo Vektor SVG Tertanam (Sama persis di pratinjau & GitHub) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="logoBgGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F7C229"/>
+                                        <stop offset="100%" stop-color="#EBA811"/>
+                                    </linearGradient>
+                                    <clipPath id="logoBgClipFooter">
+                                        <rect width="512" height="512" rx="48" ry="48"/>
+                                    </clipPath>
+                                </defs>
+                                <rect width="512" height="512" rx="48" ry="48" fill="url(#logoBgGradFooter)"/>
+                                <g clip-path="url(#logoBgClipFooter)" fill="none" stroke="#DF9B0B" stroke-width="5" opacity="0.45">
+                                    <path d="M-20,60 Q140,10 260,80 T540,40"/>
+                                    <path d="M-20,120 Q140,70 260,140 T540,100"/>
+                                    <path d="M-20,180 Q140,130 260,200 T540,160"/>
+                                    <path d="M-20,240 Q140,190 260,260 T540,220"/>
+                                    <path d="M-20,300 Q140,250 260,320 T540,280"/>
+                                    <path d="M-20,360 Q140,310 260,380 T540,340"/>
+                                    <path d="M-20,420 Q140,370 260,440 T540,400"/>
+                                    <path d="M-20,480 Q140,430 260,500 T540,460"/>
+                                </g>
+                                <path d="M256 76 L456 238 L442 256 L418 236 L418 414 C418 432 404 446 386 446 L296 446 L296 368 C296 346 278 328 256 328 C234 328 216 346 216 368 L216 446 L126 446 C108 446 94 432 94 414 L94 236 L70 256 L56 238 Z"
+                                      fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+                                <path d="M256 76 L456 238 L442 256 L418 236 L418 414 C418 432 404 446 386 446 L296 446 L296 368 C296 346 278 328 256 328 C234 328 216 346 216 368 L216 446 L126 446 C108 446 94 432 94 414 L94 236 L70 256 L56 238 Z"
+                                      fill="#0D4A2E" stroke="#0D4A2E" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M116 214 L256 102 L396 214" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="256" y="256" text-anchor="middle" fill="#F7C229"
+                                      font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="84" letter-spacing="-3"
+                                      transform="scale(0.95, 1.08) translate(13, -18)">DIJUAL</text>
+                                <text x="256" y="340" text-anchor="middle" fill="#F7C229"
+                                      font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="72" letter-spacing="-2"
+                                      transform="scale(0.92, 1.15) translate(22, -40)">ROOMAH</text>
                             </svg>
                         </div>
                         <div>
@@ -414,18 +488,8 @@
                 return matchType && matchArea && matchPrice;
             });
 
-            document.getElementById('resultCount').textContent = filtered.length;
-            const grid = document.getElementById('propertyGrid');
-            const emptyState = document.getElementById('emptyState');
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(p => {
+            // Helper membuat HTML kartu properti
+            const buildCardHTML = (p, isFeaturedSlot = false) => {
                 const waText = encodeURIComponent(`Halo DIJUAL ROOMAH, saya tertarik dengan properti:\n\n*${p.title}*\nHarga: ${formatRupiahShort(p.price)}\nArea: ${p.area}\n\nBoleh minta informasi lebih lanjut?`);
                 const waLink = `https://wa.me/6285276009090?text=${waText}`;
                 const pPayments = Array.isArray(p.payment) ? p.payment : ['Cash'];
@@ -442,9 +506,16 @@
                        <div class="hidden w-full h-full ${p.sold ? 'grayscale opacity-70' : ''}">${getPlaceholderSVG(p.type)}</div>`
                     : `<div class="w-full h-full ${p.sold ? 'grayscale opacity-70' : ''}">${getPlaceholderSVG(p.type)}</div>`;
 
+                const adminPinBtn = isAdmin ? `
+                    <button onclick="toggleFeatured('${p.id}')" class="mt-2 w-full inline-flex justify-center items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold transition ${p.featured ? 'bg-gold-500 text-navy-950 hover:bg-gold-600 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200'}">
+                        <i class="fa-${p.featured ? 'solid' : 'regular'} fa-star"></i>
+                        <span>${p.featured ? 'Terpasang di Terbaik' : 'Pin Terbaik'}</span>
+                    </button>
+                ` : '';
+
                 return `
-                <article class="bg-white rounded-xl sm:rounded-2xl border ${p.sold ? 'border-red-200 opacity-90' : 'border-slate-200/80'} overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
-                    <div class="relative h-36 sm:h-52 w-full overflow-hidden cursor-pointer" onclick="openDetailModal('${p.id}')">
+                <article class="bg-white rounded-xl sm:rounded-2xl border ${isFeaturedSlot ? 'border-gold-500/70 ring-1 ring-gold-500/30' : (p.sold ? 'border-red-200 opacity-90' : 'border-slate-200/80')} overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative ${isFeaturedSlot ? 'h-32 sm:h-44' : 'h-36 sm:h-52'} w-full overflow-hidden cursor-pointer" onclick="openDetailModal('${p.id}')">
                         ${mediaHTML}
                         ${imgs.length > 1 ? `<div class="absolute top-2 right-2 z-20 bg-navy-950/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md"><i class="fa-regular fa-images mr-1"></i>${imgs.length}</div>` : ''}
                         ${p.sold ? `
@@ -453,6 +524,7 @@
                         </div>
                         ` : ''}
                         <div class="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-20">
+                            ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-gold-500 text-navy-950 shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
                             <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getTypeBadgeClass(p.type)}">${p.type}</span>
                             <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 text-navy-900 shadow-sm">${p.area}</span>
                             ${showCondition ? `<span class="hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
@@ -469,7 +541,7 @@
                     </div>
 
                     <div class="p-2.5 sm:p-5 flex flex-col flex-grow">
-                        <h3 class="font-bold text-slate-900 text-xs sm:text-lg leading-snug line-clamp-2 cursor-pointer hover:text-amber-600 transition" onclick="openDetailModal('${p.id}')">
+                        <h3 class="font-bold text-slate-900 text-xs ${isFeaturedSlot ? 'sm:text-base' : 'sm:text-lg'} leading-snug line-clamp-2 cursor-pointer hover:text-amber-600 transition" onclick="openDetailModal('${p.id}')">
                             ${p.title}
                         </h3>
                         <p class="text-[10px] sm:text-xs text-slate-500 mt-1 sm:mt-2 flex items-center gap-1">
@@ -494,10 +566,61 @@
                                 <span>WA</span>
                             </a>
                         </div>
+                        ${adminPinBtn}
                     </div>
                 </article>
                 `;
-            }).join('');
+            };
+
+            // Render Section TERBAIK UNTUK ANDA (selalu terkunci di atas, tidak terpengaruh urutan upload baru)
+            const featuredSection = document.getElementById('featuredSection');
+            const featuredGrid = document.getElementById('featuredGrid');
+            const featuredBadge = document.getElementById('featuredCountBadge');
+            const isDefaultFilter = typeFilter === 'Semua' && areaFilter === 'Semua' && priceFilter === 'Semua';
+            const featuredItems = properties.filter(p => p.featured === true).slice(0, 4);
+
+            if (featuredSection && featuredGrid) {
+                if (isDefaultFilter && featuredItems.length > 0) {
+                    featuredSection.classList.remove('hidden');
+                    if (featuredBadge) featuredBadge.textContent = `${featuredItems.length} / 4 Terpilih`;
+                    featuredGrid.innerHTML = featuredItems.map(p => buildCardHTML(p, true)).join('');
+                } else {
+                    featuredSection.classList.add('hidden');
+                    featuredGrid.innerHTML = '';
+                }
+            }
+
+            document.getElementById('resultCount').textContent = filtered.length;
+            const grid = document.getElementById('propertyGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => buildCardHTML(p, false)).join('');
+        }
+
+        function toggleFeatured(id) {
+            const p = properties.find(item => item.id === id);
+            if (!p) return;
+            if (!p.featured) {
+                const currentCount = properties.filter(item => item.featured === true).length;
+                if (currentCount >= 4) {
+                    showToast('Maksimal 4 listing di "TERBAIK UNTUK ANDA". Lepas salah satu dulu.', 'info');
+                    return;
+                }
+                p.featured = true;
+                showToast('Ditambahkan ke "TERBAIK UNTUK ANDA" (klik Salin JSON Data untuk simpan).', 'success');
+            } else {
+                p.featured = false;
+                showToast('Dihapus dari "TERBAIK UNTUK ANDA".', 'info');
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+            renderProperties();
         }
 
         function resetFilters() {
@@ -620,6 +743,7 @@
                 isAdmin = true;
                 closeLoginModal();
                 document.getElementById('adminBanner').classList.remove('hidden');
+                renderProperties();
                 showToast('Pratinjau Admin aktif (edit publik diblokir).', 'success');
             } else {
                 document.getElementById('loginError').classList.remove('hidden');
@@ -628,6 +752,7 @@
         function logoutAdmin() {
             isAdmin = false;
             document.getElementById('adminBanner').classList.add('hidden');
+            renderProperties();
             showToast('Keluar dari pratinjau Admin.', 'info');
         }
         function exportPropertiesJSON() {

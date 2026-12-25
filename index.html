@@ -76,6 +76,10 @@
                         <span class="text-xs text-gold-400 font-semibold tracking-wide mt-0.5">Katalog Properti Semarang</span>
                     </div>
                 </a>
+            </div>
+        </div>
+    </header>
+
     <!-- Banner Mode Admin (Langsung sinkron ke Firebase) -->
     <div id="adminBanner" class="hidden bg-amber-500 text-navy-950 border-b border-amber-600 shadow-inner">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
@@ -924,6 +928,12 @@
             saveToFirebase();
             renderProperties();
             showToast('Listing berhasil dihapus.', 'info');
+        }
+        function openAdminLogin() {
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginModal').classList.remove('hidden');
         }
         function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
         function handleAdminLogin(e) {

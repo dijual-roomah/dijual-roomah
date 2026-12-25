@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Latar belakang kuning emas hangat -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7C229"/>
+      <stop offset="100%" stop-color="#EBA811"/>
+    </linearGradient>
+    <!-- Clip area untuk garis gelombang -->
+    <clipPath id="bgClip">
+      <rect width="512" height="512" rx="48" ry="48"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background Utama -->
+  <rect width="512" height="512" rx="48" ry="48" fill="url(#bgGrad)"/>
+
+  <!-- Garis Gelombang Halus di Latar Belakang -->
+  <g clip-path="url(#bgClip)" fill="none" stroke="#DF9B0B" stroke-width="5" opacity="0.45">
+    <path d="M-20,60 Q140,10 260,80 T540,40"/>
+    <path d="M-20,120 Q140,70 260,140 T540,100"/>
+    <path d="M-20,180 Q140,130 260,200 T540,160"/>
+    <path d="M-20,240 Q140,190 260,260 T540,220"/>
+    <path d="M-20,300 Q140,250 260,320 T540,280"/>
+    <path d="M-20,360 Q140,310 260,380 T540,340"/>
+    <path d="M-20,420 Q140,370 260,440 T540,400"/>
+    <path d="M-20,480 Q140,430 260,500 T540,460"/>
+  </g>
+
+  <!-- Outline Putih Luar (Stiker) -->
+  <path d="M256 76 L456 238 L442 256 L418 236 L418 414 C418 432 404 446 386 446 L296 446 L296 368 C296 346 278 328 256 328 C234 328 216 346 216 368 L216 446 L126 446 C108 446 94 432 94 414 L94 236 L70 256 L56 238 Z"
+        fill="#FFFFFF" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Siluet Rumah Hijau Tua -->
+  <path d="M256 76 L456 238 L442 256 L418 236 L418 414 C418 432 404 446 386 446 L296 446 L296 368 C296 346 278 328 256 328 C234 328 216 346 216 368 L216 446 L126 446 C108 446 94 432 94 414 L94 236 L70 256 L56 238 Z"
+        fill="#0D4A2E" stroke="#0D4A2E" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Aksen Garis Atap Putih Halus -->
+  <path d="M116 214 L256 102 L396 214" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Teks Baris Atas: DIJUAL -->
+  <text x="256" y="256" text-anchor="middle" fill="#F7C229"
+        font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="84" letter-spacing="-3"
+        transform="scale(0.95, 1.08) translate(13, -18)">DIJUAL</text>
+
+  <!-- Teks Baris Bawah: ROOMAH -->
+  <text x="256" y="340" text-anchor="middle" fill="#F7C229"
+        font-family="'Arial Black', 'Inter', Impact, sans-serif" font-weight="900" font-size="72" letter-spacing="-2"
+        transform="scale(0.92, 1.15) translate(22, -40)">ROOMAH</text>
+</svg>

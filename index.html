@@ -85,11 +85,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
             <div class="flex items-center gap-2.5 font-semibold text-sm sm:text-base">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-navy-950 text-amber-400 text-xs">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </span>
-                <span>Mode Pratinjau Admin (Lokal) — Database publik terkunci dari edit orang lain.</span>
-            </div>
-            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
+                <button onclick="openFormModal()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tambah Listing</span>
+                </button>
                 <button onclick="exportPropertiesJSON()" class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
                     <i class="fa-solid fa-copy"></i>
                     <span>Salin JSON Data</span>
@@ -323,6 +323,121 @@
         <span id="toastMessage">Berhasil!</span>
     </div>
 
+    <!-- Modal Tambah / Edit Properti -->
+    <div id="formModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl modal-animate relative my-8 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeFormModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 id="formModalTitle" class="text-xl font-bold text-navy-900 mb-5">Tambah Listing Baru</h3>
+            <form id="propertyForm" onsubmit="handleSaveProperty(event)" class="space-y-4">
+                <input type="hidden" id="propId">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Judul Listing *</label>
+                    <input type="text" id="propTitle" required placeholder="Contoh: Rumah Minimalis 2 Lantai di Tembalang" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Jenis Properti *</label>
+                        <select id="propType" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="Rumah Tinggal">Rumah Tinggal</option>
+                            <option value="Tanah">Tanah</option>
+                            <option value="Rumah Kos">Rumah Kos</option>
+                            <option value="Kontrakan">Kontrakan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Area Semarang *</label>
+                        <select id="propArea" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="Semarang Kota">Semarang Kota</option>
+                            <option value="Semarang Timur">Semarang Timur</option>
+                            <option value="Semarang Barat">Semarang Barat</option>
+                            <option value="Semarang Tengah">Semarang Tengah</option>
+                            <option value="Semarang Atas">Semarang Atas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Harga (Angka Rupiah) *</label>
+                        <input type="number" id="propPrice" required placeholder="Contoh: 750000000" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Range Harga *</label>
+                        <select id="propPriceRange" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="< 499 Juta">&lt; 499 Juta</option>
+                            <option value="500 - 799 Juta">500 - 799 Juta</option>
+                            <option value="800 - 1,299 M">800 - 1,299 M</option>
+                            <option value="1,3 - 1,999 M">1,3 - 1,999 M</option>
+                            <option value="> 2 M">&gt; 2 M</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Lokasi Spesifik *</label>
+                        <input type="text" id="propLocation" required placeholder="Contoh: Bulusan, Tembalang" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sertifikat</label>
+                        <select id="propCert" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="SHM">SHM</option>
+                            <option value="HGB">HGB</option>
+                            <option value="PPJB">PPJB</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">LT (m²)</label>
+                        <input type="number" id="propLT" placeholder="120" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">LB (m²)</label>
+                        <input type="number" id="propLB" placeholder="90" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">K. Tidur</label>
+                        <input type="number" id="propKT" placeholder="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">K. Mandi</label>
+                        <input type="number" id="propKM" placeholder="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kondisi</label>
+                        <select id="propCondition" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                            <option value="Siap Huni">Siap Huni</option>
+                            <option value="Second">Second</option>
+                            <option value="Inden">Inden</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Pembayaran</label>
+                        <div class="flex items-center gap-4 pt-2 text-sm">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="payCash" value="Cash" checked class="rounded text-navy-900"> Cash</label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="payKPR" value="KPR" class="rounded text-navy-900"> KPR</label>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Link Foto (pisahkan dengan koma jika lebih dari 1, maks 5)</label>
+                    <input type="text" id="propImages" placeholder="https://contoh.com/foto1.jpg, https://contoh.com/foto2.jpg" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Deskripsi Properti *</label>
+                    <textarea id="propDesc" rows="3" required placeholder="Tuliskan keunggulan dan detail properti..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeFormModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm shadow transition">Simpan Listing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         const STORAGE_KEY = 'dijual_roomah_properties_v2';
         const FIREBASE_DB_URL = 'https://dijual-roomah-default-rtdb.asia-southeast1.firebasedatabase.app/properties.json';
@@ -357,6 +472,23 @@
                 try { properties = JSON.parse(saved); } catch (e) { properties = []; }
             }
             renderProperties();
+        }
+
+        async function saveToFirebase() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+            try {
+                const res = await fetch(FIREBASE_DB_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(properties)
+                });
+                if (!res.ok) throw new Error('Gagal menyimpan ke Firebase');
+                return true;
+            } catch (err) {
+                console.error('Error simpan Firebase:', err);
+                showToast('Gagal simpan ke server. Pastikan Rules Firebase .write disetel true.', 'info');
+                return false;
+            }
         }
 
         function formatRupiahShort(amount) {
@@ -448,10 +580,23 @@
                     : `<div class="w-full h-full ${p.sold ? 'grayscale opacity-70' : ''}">${getPlaceholderSVG(p.type)}</div>`;
 
                 const adminPinBtn = isAdmin ? `
-                    <button onclick="toggleFeatured('${p.id}')" class="mt-2 w-full inline-flex justify-center items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold transition ${p.featured ? 'bg-gold-500 text-navy-950 hover:bg-gold-600 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200'}">
-                        <i class="fa-${p.featured ? 'solid' : 'regular'} fa-star"></i>
-                        <span>${p.featured ? 'Terpasang di Terbaik' : 'Pin Terbaik'}</span>
-                    </button>
+                    <div class="mt-2 space-y-1.5">
+                        <button onclick="toggleFeatured('${p.id}')" class="w-full inline-flex justify-center items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold transition ${p.featured ? 'bg-gold-500 text-navy-950 hover:bg-gold-600 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200'}">
+                            <i class="fa-${p.featured ? 'solid' : 'regular'} fa-star"></i>
+                            <span>${p.featured ? 'Terpasang di Terbaik' : 'Pin Terbaik'}</span>
+                        </button>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button onclick="openFormModal('${p.id}')" class="inline-flex justify-center items-center gap-1 px-1.5 py-1.5 rounded-lg text-[10px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition">
+                                <i class="fa-solid fa-pen"></i><span>Edit</span>
+                            </button>
+                            <button onclick="toggleSold('${p.id}')" class="inline-flex justify-center items-center gap-1 px-1.5 py-1.5 rounded-lg text-[10px] font-bold ${p.sold ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'} hover:opacity-80 border transition">
+                                <i class="fa-solid fa-tag"></i><span>${p.sold ? 'Aktif' : 'Terjual'}</span>
+                            </button>
+                            <button onclick="deleteProperty('${p.id}')" class="inline-flex justify-center items-center gap-1 px-1.5 py-1.5 rounded-lg text-[10px] font-bold bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition">
+                                <i class="fa-solid fa-trash"></i><span>Hapus</span>
+                            </button>
+                        </div>
+                    </div>
                 ` : '';
 
                 return `
@@ -555,12 +700,12 @@
                     return;
                 }
                 p.featured = true;
-                showToast('Ditambahkan ke "TERBAIK UNTUK ANDA" (klik Salin JSON Data untuk simpan).', 'success');
+                showToast('Ditambahkan ke "TERBAIK UNTUK ANDA".', 'success');
             } else {
                 p.featured = false;
                 showToast('Dihapus dari "TERBAIK UNTUK ANDA".', 'info');
             }
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(properties));
+            saveToFirebase();
             renderProperties();
         }
 
@@ -676,12 +821,109 @@
         }
 
         function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
-        function openAdminLogin() {
-            document.getElementById('adminUsername').value = '';
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('loginError').classList.add('hidden');
-            document.getElementById('loginModal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('adminUsername').focus(), 100);
+
+        function openFormModal(id = null) {
+            const form = document.getElementById('propertyForm');
+            form.reset();
+            if (id) {
+                const p = properties.find(item => item.id === id);
+                if (!p) return;
+                document.getElementById('formModalTitle').textContent = 'Edit Listing';
+                document.getElementById('propId').value = p.id;
+                document.getElementById('propTitle').value = p.title || '';
+                document.getElementById('propType').value = p.type || 'Rumah Tinggal';
+                document.getElementById('propArea').value = p.area || 'Semarang Kota';
+                document.getElementById('propPrice').value = p.price || '';
+                document.getElementById('propPriceRange').value = p.priceRange || '< 499 Juta';
+                document.getElementById('propLocation').value = p.location || '';
+                document.getElementById('propCert').value = p.certificate || 'SHM';
+                document.getElementById('propLT').value = p.lt || '';
+                document.getElementById('propLB').value = p.lb || '';
+                document.getElementById('propKT').value = p.kt || '';
+                document.getElementById('propKM').value = p.km || '';
+                document.getElementById('propCondition').value = p.condition || 'Siap Huni';
+                const pays = Array.isArray(p.payment) ? p.payment : ['Cash'];
+                document.getElementById('payCash').checked = pays.includes('Cash');
+                document.getElementById('payKPR').checked = pays.includes('KPR');
+                const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
+                document.getElementById('propImages').value = imgs.join(', ');
+                document.getElementById('propDesc').value = p.description || '';
+            } else {
+                document.getElementById('formModalTitle').textContent = 'Tambah Listing Baru';
+                document.getElementById('propId').value = '';
+                document.getElementById('payCash').checked = true;
+            }
+            document.getElementById('formModal').classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.add('hidden');
+        }
+
+        function handleSaveProperty(e) {
+            e.preventDefault();
+            const id = document.getElementById('propId').value || 'prop_' + Date.now();
+            const payment = [];
+            if (document.getElementById('payCash').checked) payment.push('Cash');
+            if (document.getElementById('payKPR').checked) payment.push('KPR');
+            if (payment.length === 0) payment.push('Cash');
+
+            const images = document.getElementById('propImages').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean)
+                .slice(0, 5);
+
+            const existing = properties.find(item => item.id === id);
+            const data = {
+                id,
+                title: document.getElementById('propTitle').value.trim(),
+                type: document.getElementById('propType').value,
+                area: document.getElementById('propArea').value,
+                price: Number(document.getElementById('propPrice').value),
+                priceRange: document.getElementById('propPriceRange').value,
+                location: document.getElementById('propLocation').value.trim(),
+                certificate: document.getElementById('propCert').value,
+                lt: Number(document.getElementById('propLT').value) || 0,
+                lb: Number(document.getElementById('propLB').value) || 0,
+                kt: Number(document.getElementById('propKT').value) || 0,
+                km: Number(document.getElementById('propKM').value) || 0,
+                condition: document.getElementById('propCondition').value,
+                payment,
+                images,
+                description: document.getElementById('propDesc').value.trim(),
+                sold: existing ? existing.sold : false,
+                featured: existing ? existing.featured : false
+            };
+
+            if (existing) {
+                const idx = properties.findIndex(item => item.id === id);
+                properties[idx] = data;
+                showToast('Listing berhasil diperbarui!', 'success');
+            } else {
+                properties.unshift(data);
+                showToast('Listing baru berhasil ditambahkan!', 'success');
+            }
+
+            saveToFirebase();
+            closeFormModal();
+            renderProperties();
+        }
+
+        function toggleSold(id) {
+            const p = properties.find(item => item.id === id);
+            if (!p) return;
+            p.sold = !p.sold;
+            saveToFirebase();
+            renderProperties();
+            showToast(p.sold ? 'Ditandai TERJUAL.' : 'Status diubah kembali menjadi Aktif.', 'info');
+        }
+
+        function deleteProperty(id) {
+            properties = properties.filter(item => item.id !== id);
+            saveToFirebase();
+            renderProperties();
+            showToast('Listing berhasil dihapus.', 'info');
         }
         function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
         function handleAdminLogin(e) {
@@ -723,6 +965,7 @@
         window.addEventListener('click', (e) => {
             if (e.target === document.getElementById('detailModal')) closeDetailModal();
             if (e.target === document.getElementById('loginModal')) closeLoginModal();
+            if (e.target === document.getElementById('formModal')) closeFormModal();
         });
 
         loadProperties();

@@ -416,20 +416,22 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kondisi Bangunan</label>
                         <select id="propCondition" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-20 max-w-[85%]">
-                            ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-pink-500 text-white shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
-                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getTypeBadgeClass(p.type)}">${p.type}</span>
-                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-semibold bg-white/95 text-navy-900 shadow-sm">${p.area}</span>
-                            ${showCondition ? `<span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
-                        </div>
-                        <div class="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-2 z-20">
-                            <div class="bg-navy-950/85 backdrop-blur-sm text-amber-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-extrabold shadow">
-                                ${formatRupiahShort(p.price)}
-                            </div>
-                        </div>
-                        <div class="flex absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex-wrap justify-end gap-1 z-20">
-                            <span class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[11px] font-bold shadow-sm bg-navy-900/90 text-white border border-white/20">${p.certificate || 'SHM'}</span>
-                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[11px] font-bold shadow-sm bg-emerald-600 text-white">${paymentBadgeLabel}</span>
+                            <option value="Siap Huni">Siap Huni</option>
+                            <option value="Inden">Inden</option>
+                            <option value="Second">Second</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Metode Pembayaran</label>
+                        <div class="flex items-center gap-4 pt-2">
+                            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="payCash" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-amber-500">
+                                <span>Cash</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="payKPR" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-amber-500">
+                                <span>KPR</span>
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -593,11 +595,7 @@
             const buildCardHTML = (p, isFeaturedSlot = false) => {
                 const waText = encodeURIComponent(`Halo DIJUAL ROOMAH, saya tertarik dengan properti:\n\n*${p.title}*\nHarga: ${formatRupiahShort(p.price)}\nArea: ${p.area}\n\nBoleh minta informasi lebih lanjut?`);
                 const waLink = `https://wa.me/6285276009090?text=${waText}`;
-                const pPayments = Array.isArray(p.payment) ? p.payment : ['Cash'];
                 const isHouseOrKos = p.type === 'Rumah Tinggal' || p.type === 'Rumah Kos';
-                const paymentBadgeLabel = pPayments.includes('Cash') && pPayments.includes('KPR')
-                    ? 'Cash/KPR'
-                    : (pPayments.includes('KPR') ? 'KPR' : 'Cash');
                 const showCondition = isHouseOrKos && p.condition;
                 const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images.slice(0, 5) : (p.image ? [p.image] : []);
                 const coverImg = imgs[0] || '';
@@ -640,17 +638,12 @@
                         <div class="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-20">
                             ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-pink-500 text-white shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
                             <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getTypeBadgeClass(p.type)}">${p.type}</span>
-                            <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 text-navy-900 shadow-sm">${p.area}</span>
-                            ${showCondition ? `<span class="hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
+                            ${showCondition ? `<span class="inline-block px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
                         </div>
                         <div class="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-2 z-20">
                             <div class="bg-navy-950/85 backdrop-blur-sm text-amber-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-extrabold shadow">
                                 ${formatRupiahShort(p.price)}${p.type === 'Tanah' ? ' <span class="text-[9px] sm:text-xs font-semibold text-amber-200">/ m²</span>' : ''}
                             </div>
-                        </div>
-                        <div class="hidden sm:flex absolute bottom-3 right-3 flex-wrap gap-1 z-20">
-                            <span class="px-2 py-1 rounded-md text-[11px] font-bold shadow-sm bg-navy-900/90 text-white border border-white/20">${p.certificate || 'SHM'}</span>
-                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold shadow-sm bg-gold-500 text-navy-950">${paymentBadgeLabel}</span>
                         </div>
                     </div>
 

@@ -136,8 +136,8 @@
         <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-6">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div>
-                    <label for="typeFilter" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Jenis Properti</label>
-                    <select id="typeFilter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition cursor-pointer">
+                    <label for="typeFilter" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Jenis Properti</label>
+                    <select id="typeFilter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500">
                         <option value="Semua">Semua Jenis</option>
                         <option value="Tanah">Tanah</option>
                         <option value="Rumah Tinggal">Rumah Tinggal</option>
@@ -145,82 +145,87 @@
                         <option value="Kontrakan">Kontrakan</option>
                     </select>
                 </div>
-
                 <div>
-                    <label for="areaFilter" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Area Semarang</label>
-                    <select id="areaFilter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition cursor-pointer">
+                    <label for="areaFilter" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Area Semarang</label>
+                    <select id="areaFilter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500">
                         <option value="Semua">Semua Area</option>
                         <option value="Semarang Kota">Semarang Kota</option>
-                        <option value="Semarang Timur">Semarang Timur</option>
                         <option value="Semarang Barat">Semarang Barat</option>
-                        <option value="Semarang Tengah">Semarang Tengah</option>
+                        <option value="Semarang Timur">Semarang Timur</option>
+                        <option value="Semarang Selatan">Semarang Selatan</option>
+                        <option value="Semarang Utara">Semarang Utara</option>
                         <option value="Semarang Atas">Semarang Atas</option>
+                        <option value="Banyumanik">Banyumanik</option>
+                        <option value="Tembalang">Tembalang</option>
+                        <option value="Pedurungan">Pedurungan</option>
+                        <option value="Ngaliyan">Ngaliyan</option>
+                        <option value="Mijen">Mijen</option>
+                        <option value="Gunungpati">Gunungpati</option>
+                        <option value="Candisari">Candisari</option>
+                        <option value="Gajahmungkur">Gajahmungkur</option>
+                        <option value="Genuk">Genuk</option>
+                        <option value="Gayamsari">Gayamsari</option>
+                        <option value="Tugu">Tugu</option>
                     </select>
                 </div>
-
                 <div>
-                    <label for="priceFilter" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Range Harga</label>
-                    <select id="priceFilter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition cursor-pointer">
+                    <label for="priceFilter" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Range Harga</label>
+                    <select id="priceFilter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500">
                         <option value="Semua">Semua Harga</option>
                         <option value="< 499 Juta">&lt; 499 Juta</option>
-                        <option value="500 - 799 Juta">500 - 799 Juta</option>
-                        <option value="800 - 1,299 M">800 - 1,299 M</option>
-                        <option value="1,3 - 1,999 M">1,3 - 1,999 M</option>
-                        <option value="> 2 M">&gt; 2 M</option>
+                        <option value="500 - 999 Juta">500 - 999 Juta</option>
+                        <option value="1 - 2 Miliar">1 - 2 Miliar</option>
+                        <option value="> 2 Miliar">&gt; 2 Miliar</option>
                     </select>
                 </div>
-
                 <div>
-                    <button type="button" onclick="applySearch()" class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <button type="button" onclick="applySearch()" class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm px-5 py-2.5 rounded-xl shadow-md transition">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <span>Cari Properti</span>
                     </button>
                 </div>
             </div>
-
-            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-3">
-                <div class="text-sm text-slate-600">
-                    Menampilkan <span id="resultCount" class="font-bold text-navy-900">0</span> properti yang sesuai
-                </div>
-                <button onclick="resetFilters()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:text-amber-700 transition">
-                    <i class="fa-solid fa-rotate-left text-xs"></i>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs sm:text-sm">
+                <p class="text-slate-600 font-medium">Menampilkan <span id="resultCount" class="font-extrabold text-navy-900">0</span> properti yang sesuai</p>
+                <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-1.5 text-amber-600 hover:text-amber-700 font-semibold transition">
+                    <i class="fa-solid fa-rotate-left"></i>
                     <span>Reset Filter</span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Katalog / Grid Properti -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow w-full">
-        <!-- Section 4 Listing Teratas: TERBAIK UNTUK ANDA -->
-        <section id="featuredSection" class="hidden mb-10 sm:mb-14">
-            <div class="flex items-center justify-between mb-4 sm:mb-6">
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <span class="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-navy-900 text-gold-400 shadow-md">
-                        <i class="fa-solid fa-star text-sm sm:text-lg"></i>
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-grow w-full space-y-12">
+        <!-- Section TERBAIK UNTUK ANDA (Maks 4 Listing Pilihan) -->
+        <section id="featuredSection" class="hidden">
+            <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gold-500 text-navy-950 shadow-sm">
+                        <i class="fa-solid fa-star"></i>
                     </span>
-                    <div>
-                        <h2 class="text-lg sm:text-2xl font-extrabold text-navy-900 tracking-tight leading-none">TERBAIK UNTUK ANDA</h2>
-                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight uppercase">Terbaik Untuk Anda</h2>
                 </div>
-                <span id="featuredCountBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-navy-900 border border-gold-500/40">0 / 4 Terpilih</span>
+                <span id="featuredCountBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200">0 / 4 Terpilih</span>
             </div>
-            <div id="featuredGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
-            <div class="mt-8 sm:mt-10 border-b border-slate-200"></div>
+            <div id="featuredGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
         </section>
 
-        <div id="propertyGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8"></div>
-
-        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
-            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fa-solid fa-house-circle-xmark"></i>
+        <!-- Daftar Semua Properti -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">Katalog Properti</h2>
             </div>
-            <h3 class="text-lg font-bold text-slate-800">Tidak ada properti ditemukan</h3>
-            <p class="text-slate-500 text-sm mt-1 max-w-md mx-auto">Coba ubah kata kunci pencarian atau pilih filter area dan range harga lainnya.</p>
-            <button onclick="resetFilters()" class="mt-5 inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">
-                <span>Tampilkan Semua Properti</span>
-            </button>
-        </div>
+            <div id="propertyGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-house-circle-xmark"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Properti Tidak Ditemukan</h3>
+                <p class="text-sm text-slate-500 mt-1 mb-5">Coba ubah filter jenis, area, atau range harga Anda.</p>
+                <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm hover:bg-navy-800 transition">Reset Filter</button>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -229,45 +234,42 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-xl overflow-hidden bg-gold-500 flex items-center justify-center">
-                            <img src="logo.webp" alt="Logo DIJUAL ROOMAH" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/88x88/0D4A2E/F7C229?text=DR'">
+                        <div class="w-10 h-10 rounded-lg overflow-hidden bg-gold-500 flex items-center justify-center">
+                            <img src="logo.webp" alt="Logo DIJUAL ROOMAH" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/80x80/0D4A2E/F7C229?text=DR'">
                         </div>
-                        <div>
-                            <div class="font-extrabold text-white text-lg leading-none">DIJUAL ROOMAH</div>
-                            <div class="text-xs text-gold-400 mt-0.5">Katalog Properti Semarang</div>
-                        </div>
+                        <span class="font-extrabold text-lg text-white">DIJUAL ROOMAH</span>
                     </div>
                     <p class="text-sm text-slate-400 leading-relaxed">
                         Pengalaman terbaik dalam mencari properti idaman di Kota Semarang.
                     </p>
                 </div>
                 <div>
-                    <h4 class="text-white font-semibold mb-4">Titip Jual atau Beli</h4>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Titip Jual atau Beli</h4>
                     <ul class="space-y-2 text-sm text-slate-400">
-                        <li><i class="fa-solid fa-check text-amber-400 mr-2 text-xs"></i>Tanah</li>
-                        <li><i class="fa-solid fa-check text-amber-400 mr-2 text-xs"></i>Rumah Tinggal</li>
-                        <li><i class="fa-solid fa-check text-amber-400 mr-2 text-xs"></i>Rumah Kos</li>
-                        <li><i class="fa-solid fa-check text-amber-400 mr-2 text-xs"></i>Kontrakan</li>
+                        <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Tanah</li>
+                        <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Rumah Tinggal</li>
+                        <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Rumah Kos</li>
+                        <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Kontrakan</li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-white font-semibold mb-4">Hubungi Kami</h4>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Hubungi Kami</h4>
                     <ul class="space-y-3 text-sm text-slate-400">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
-                            <span>Kota Semarang, Jawa Tengah</span>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            <a href="https://wa.me/6285276009090" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">+62 852-7600-9090</a>
                         </li>
                         <li class="flex items-center gap-2.5">
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                            <a href="https://wa.me/6285276009090" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">0852-7600-9090</a>
+                            <i class="fa-solid fa-location-dot text-gold-400 text-base"></i>
+                            <span>Kota Semarang, Jawa Tengah</span>
                         </li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-navy-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-                <span>&copy; 2026 DIJUAL ROOMAH. Hak cipta dilindungi.</span>
-                <button id="adminToggleBtn" onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 text-slate-500 hover:text-amber-400 transition-colors duration-200 text-xs font-medium px-2 py-1 rounded-md hover:bg-navy-800/60">
-                    <i class="fa-solid fa-user-shield text-[11px]"></i>
+            <div class="mt-10 pt-6 border-t border-navy-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+                <p>&copy; 2026 DIJUAL ROOMAH. All rights reserved.</p>
+                <button type="button" onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-gold-400 transition">
+                    <i class="fa-solid fa-lock text-[11px]"></i>
                     <span>Admin</span>
                 </button>
             </div>
@@ -275,84 +277,90 @@
     </footer>
 
     <!-- Modal Detail Properti -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl modal-animate relative my-8">
-            <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 w-9 h-9 bg-white/90 hover:bg-white text-slate-700 rounded-full flex items-center justify-center shadow-md transition">
-                <i class="fa-solid fa-xmark text-lg"></i>
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative modal-animate">
+            <button type="button" onclick="closeDetailModal()" class="absolute top-3 right-3 z-30 w-9 h-9 bg-navy-950/70 hover:bg-navy-950 text-white rounded-full flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
             </button>
             <div id="detailModalContent"></div>
         </div>
     </div>
 
     <!-- Modal Login Admin -->
-    <div id="loginModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl modal-animate relative">
-            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition">
+    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 relative modal-animate">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center mx-auto mb-3 text-xl shadow-md">
-                    <i class="fa-solid fa-lock"></i>
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h3 class="text-xl font-bold text-navy-900">Login Admin</h3>
-                <p class="text-sm text-slate-500 mt-1">Mode baca publik aktif. Edit data dilakukan di Firebase Console atau GitHub.</p>
+                <div>
+                    <h3 class="font-bold text-lg text-navy-900 leading-tight">Login Admin</h3>
+                    <p class="text-xs text-slate-500">Kelola listing DIJUAL ROOMAH</p>
+                </div>
             </div>
-            <form onsubmit="handleAdminLogin(event)">
-                <div class="mb-3">
-                    <label for="adminUsername" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Username Admin</label>
-                    <input type="text" id="adminUsername" required placeholder="Masukkan username..."
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Username</label>
+                    <input type="text" id="adminUsername" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
                 </div>
-                <div class="mb-4">
-                    <label for="adminPassword" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Password Admin</label>
-                    <input type="password" id="adminPassword" required placeholder="Masukkan password..."
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
-                    <p id="loginError" class="hidden text-red-600 text-xs mt-1.5 font-medium"><i class="fa-solid fa-circle-exclamation mr-1"></i>Username atau password salah. Silakan coba lagi.</p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
+                    <input type="password" id="adminPassword" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
                 </div>
-                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-semibold py-2.5 rounded-xl shadow transition">
-                    Masuk Pratinjau
-                </button>
+                <p id="loginError" class="hidden text-xs text-red-600 font-semibold">Username atau password salah.</p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm shadow transition">Masuk</button>
             </form>
         </div>
     </div>
 
-    <!-- Toast Notifikasi -->
-    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-navy-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium transition-all">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toastMessage">Berhasil!</span>
-    </div>
-
-    <!-- Modal Tambah / Edit Properti -->
-    <div id="formModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl modal-animate relative my-8 max-h-[90vh] overflow-y-auto">
-            <button onclick="closeFormModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-            <h3 id="formModalTitle" class="text-xl font-bold text-navy-900 mb-5">Tambah Listing Baru</h3>
-            <form id="propertyForm" onsubmit="handleSaveProperty(event)" class="space-y-4">
+    <!-- Modal Tambah / Edit Listing -->
+    <div id="formModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto relative modal-animate">
+            <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center z-10">
+                <h3 id="formModalTitle" class="text-lg font-extrabold text-navy-900">Tambah Listing Baru</h3>
+                <button type="button" onclick="closeFormModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="propertyForm" onsubmit="handleSaveProperty(event)" class="p-6 space-y-4">
                 <input type="hidden" id="propId">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Judul Listing *</label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Judul Properti *</label>
                     <input type="text" id="propTitle" required placeholder="Contoh: Rumah Minimalis 2 Lantai di Tembalang" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Jenis Properti *</label>
-                        <select id="propType" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <option value="Rumah Tinggal">Rumah Tinggal</option>
+                        <select id="propType" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                             <option value="Tanah">Tanah</option>
+                            <option value="Rumah Tinggal">Rumah Tinggal</option>
                             <option value="Rumah Kos">Rumah Kos</option>
                             <option value="Kontrakan">Kontrakan</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Area Semarang *</label>
-                        <select id="propArea" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <select id="propArea" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                             <option value="Semarang Kota">Semarang Kota</option>
-                            <option value="Semarang Timur">Semarang Timur</option>
                             <option value="Semarang Barat">Semarang Barat</option>
-                            <option value="Semarang Tengah">Semarang Tengah</option>
+                            <option value="Semarang Timur">Semarang Timur</option>
+                            <option value="Semarang Selatan">Semarang Selatan</option>
+                            <option value="Semarang Utara">Semarang Utara</option>
                             <option value="Semarang Atas">Semarang Atas</option>
+                            <option value="Banyumanik">Banyumanik</option>
+                            <option value="Tembalang">Tembalang</option>
+                            <option value="Pedurungan">Pedurungan</option>
+                            <option value="Ngaliyan">Ngaliyan</option>
+                            <option value="Mijen">Mijen</option>
+                            <option value="Gunungpati">Gunungpati</option>
+                            <option value="Candisari">Candisari</option>
+                            <option value="Gajahmungkur">Gajahmungkur</option>
+                            <option value="Genuk">Genuk</option>
+                            <option value="Gayamsari">Gayamsari</option>
+                            <option value="Tugu">Tugu</option>
                         </select>
                     </div>
                 </div>
@@ -363,67 +371,80 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Range Harga *</label>
-                        <select id="propPriceRange" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <select id="propPriceRange" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                             <option value="< 499 Juta">&lt; 499 Juta</option>
-                            <option value="500 - 799 Juta">500 - 799 Juta</option>
-                            <option value="800 - 1,299 M">800 - 1,299 M</option>
-                            <option value="1,3 - 1,999 M">1,3 - 1,999 M</option>
-                            <option value="> 2 M">&gt; 2 M</option>
+                            <option value="500 - 999 Juta">500 - 999 Juta</option>
+                            <option value="1 - 2 Miliar">1 - 2 Miliar</option>
+                            <option value="> 2 Miliar">&gt; 2 Miliar</option>
                         </select>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Lokasi Spesifik *</label>
-                        <input type="text" id="propLocation" required placeholder="Contoh: Bulusan, Tembalang" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Lokasi / Alamat Singkat *</label>
+                        <input type="text" id="propLocation" required placeholder="Contoh: Jl. Mulawarman Raya, Tembalang" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sertifikat</label>
                         <select id="propCert" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                             <option value="SHM">SHM</option>
                             <option value="HGB">HGB</option>
-                            <option value="PPJB">PPJB</option>
+                            <option value="SHGB">SHGB</option>
+                            <option value="Letter C / Lainnya">Letter C / Lainnya</option>
                         </select>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">LT (m²)</label>
-                        <input type="number" id="propLT" placeholder="120" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                        <input type="number" id="propLT" placeholder="120" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">LB (m²)</label>
-                        <input type="number" id="propLB" placeholder="90" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                        <input type="number" id="propLB" placeholder="90" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">K. Tidur</label>
-                        <input type="number" id="propKT" placeholder="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                        <input type="number" id="propKT" placeholder="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">K. Mandi</label>
-                        <input type="number" id="propKM" placeholder="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                        <input type="number" id="propKM" placeholder="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kondisi</label>
-                        <select id="propCondition" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
-                            <option value="Siap Huni">Siap Huni</option>
-                            <option value="Second">Second</option>
-                            <option value="Inden">Inden</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Pembayaran</label>
-                        <div class="flex items-center gap-4 pt-2 text-sm">
-                            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="payCash" value="Cash" checked class="rounded text-navy-900"> Cash</label>
-                            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="payKPR" value="KPR" class="rounded text-navy-900"> KPR</label>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kondisi Bangunan</label>
+                        <select id="propCondition" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-20 max-w-[85%]">
+                            ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-pink-500 text-white shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
+                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getTypeBadgeClass(p.type)}">${p.type}</span>
+                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-semibold bg-white/95 text-navy-900 shadow-sm">${p.area}</span>
+                            ${showCondition ? `<span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
+                        </div>
+                        <div class="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-2 z-20">
+                            <div class="bg-navy-950/85 backdrop-blur-sm text-amber-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-extrabold shadow">
+                                ${formatRupiahShort(p.price)}
+                            </div>
+                        </div>
+                        <div class="flex absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex-wrap justify-end gap-1 z-20">
+                            <span class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[11px] font-bold shadow-sm bg-navy-900/90 text-white border border-white/20">${p.certificate || 'SHM'}</span>
+                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[11px] font-bold shadow-sm bg-emerald-600 text-white">${paymentBadgeLabel}</span>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Link Foto (pisahkan dengan koma jika lebih dari 1, maks 5)</label>
-                    <input type="text" id="propImages" placeholder="https://contoh.com/foto1.jpg, https://contoh.com/foto2.jpg" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Foto Properti (Upload Langsung, Maks 5 Foto)</label>
+                    <label for="propImageFiles" class="mt-1 flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-navy-900/30 hover:border-gold-500 rounded-xl bg-slate-50 hover:bg-amber-50/40 cursor-pointer transition text-center px-4">
+                        <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center mb-2 shadow-sm">
+                            <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                        </div>
+                        <span class="text-sm font-bold text-navy-900">Klik untuk pilih foto dari HP / Laptop</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5">Bisa pilih hingga 5 foto sekaligus (otomatis dikompresi)</span>
+                        <input type="file" id="propImageFiles" accept="image/*" multiple onchange="handleImageFileSelect(event)" class="hidden">
+                    </label>
+                    <p id="uploadImageStatus" class="text-[11px] text-slate-500 mt-1.5 font-medium">Foto pertama otomatis menjadi foto utama (cover).</p>
+                    <div id="imagePreviewGrid" class="grid grid-cols-5 gap-2 mt-2 empty:hidden"></div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Deskripsi Properti *</label>
@@ -435,6 +456,12 @@
                 </div>
             </form>
         </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-navy-950 text-white px-4 py-3 rounded-xl shadow-2xl border border-navy-800 flex items-center gap-2.5 text-sm font-medium">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">Berhasil!</span>
     </div>
 
     <script>
@@ -510,10 +537,12 @@
         function getConditionBadgeClass(condition) {
             switch (condition) {
                 case 'Baru':
-                case 'Siap Huni': return 'bg-slate-900 text-amber-400 border border-amber-500/40';
-                case 'Inden': return 'bg-indigo-950 text-indigo-200 border border-indigo-400/40';
-                case 'Second': return 'bg-zinc-900 text-slate-200 border border-slate-500/40';
-                default: return 'bg-slate-800 text-white';
+                case 'Siap Huni':
+                case 'Inden':
+                case 'Second':
+                    return 'bg-emerald-600 text-white';
+                default:
+                    return 'bg-emerald-600 text-white';
             }
         }
 
@@ -525,9 +554,9 @@
         function getTypeBadgeClass(type) {
             switch (type) {
                 case 'Tanah': return 'bg-emerald-600 text-white';
-                case 'Rumah Tinggal': return 'bg-navy-900 text-white';
-                case 'Rumah Kos': return 'bg-amber-500 text-navy-950';
-                case 'Kontrakan': return 'bg-indigo-600 text-white';
+                case 'Rumah Tinggal': return 'bg-gold-500 text-navy-950';
+                case 'Rumah Kos': return 'bg-red-600 text-white';
+                case 'Kontrakan': return 'bg-blue-600 text-white';
                 default: return 'bg-slate-600 text-white';
             }
         }
@@ -549,9 +578,9 @@
         }
 
         function renderProperties() {
-            const typeFilter = document.getElementById('typeFilter').value;
-            const areaFilter = document.getElementById('areaFilter').value;
-            const priceFilter = document.getElementById('priceFilter').value;
+            const typeFilter = document.getElementById('typeFilter')?.value || 'Semua';
+            const areaFilter = document.getElementById('areaFilter')?.value || 'Semua';
+            const priceFilter = document.getElementById('priceFilter')?.value || 'Semua';
 
             const filtered = properties.filter(p => {
                 const matchType = typeFilter === 'Semua' || p.type === typeFilter;
@@ -609,19 +638,19 @@
                         </div>
                         ` : ''}
                         <div class="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-20">
-                            ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-gold-500 text-navy-950 shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
+                            ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-pink-500 text-white shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
                             <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getTypeBadgeClass(p.type)}">${p.type}</span>
                             <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 text-navy-900 shadow-sm">${p.area}</span>
                             ${showCondition ? `<span class="hidden sm:inline-block px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
                         </div>
                         <div class="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-2 z-20">
                             <div class="bg-navy-950/85 backdrop-blur-sm text-amber-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-extrabold shadow">
-                                ${formatRupiahShort(p.price)}
+                                ${formatRupiahShort(p.price)}${p.type === 'Tanah' ? ' <span class="text-[9px] sm:text-xs font-semibold text-amber-200">/ m²</span>' : ''}
                             </div>
                         </div>
                         <div class="hidden sm:flex absolute bottom-3 right-3 flex-wrap gap-1 z-20">
                             <span class="px-2 py-1 rounded-md text-[11px] font-bold shadow-sm bg-navy-900/90 text-white border border-white/20">${p.certificate || 'SHM'}</span>
-                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold shadow-sm ${pPayments.includes('KPR') && !pPayments.includes('Cash') ? 'bg-blue-600 text-white' : (paymentBadgeLabel === 'Cash/KPR' ? 'bg-amber-500 text-navy-950' : 'bg-emerald-600 text-white')}">${paymentBadgeLabel}</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold shadow-sm bg-gold-500 text-navy-950">${paymentBadgeLabel}</span>
                         </div>
                     </div>
 
@@ -675,17 +704,20 @@
                 }
             }
 
-            document.getElementById('resultCount').textContent = filtered.length;
+            const resultCountEl = document.getElementById('resultCount');
+            if (resultCountEl) resultCountEl.textContent = filtered.length;
             const grid = document.getElementById('propertyGrid');
             const emptyState = document.getElementById('emptyState');
 
+            if (!grid) return;
+
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                if (emptyState) emptyState.classList.remove('hidden');
                 return;
             }
 
-            emptyState.classList.add('hidden');
+            if (emptyState) emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(p => buildCardHTML(p, false)).join('');
         }
 
@@ -789,11 +821,11 @@
                         <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">${p.area}</span>
                         <span class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white">${p.certificate || 'SHM'}</span>
                         ${showCondition ? `<span class="px-3 py-1 rounded-lg text-xs font-bold ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
-                        ${pPayments.map(pay => `<span class="px-3 py-1 rounded-lg text-xs font-bold ${pay === 'KPR' ? 'bg-blue-600 text-white' : 'bg-emerald-600 text-white'}">${pay}</span>`).join('')}
+                        ${pPayments.map(pay => `<span class="px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-navy-950">${pay}</span>`).join('')}
                         <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">Range: ${p.priceRange || '-'}</span>
                     </div>
                     <h2 class="text-xl sm:text-2xl font-bold text-navy-900 leading-snug">${p.title}</h2>
-                    <div class="mt-2 text-2xl font-extrabold text-amber-600">${formatRupiahShort(p.price)} <span class="text-xs font-normal text-slate-400">(${formatRupiahFull(p.price)})</span></div>
+                    <div class="mt-2 text-2xl font-extrabold text-amber-600">${formatRupiahShort(p.price)}${p.type === 'Tanah' ? ' <span class="text-sm font-bold text-amber-700">/ m²</span>' : ''} <span class="text-xs font-normal text-slate-400">(${formatRupiahFull(p.price)}${p.type === 'Tanah' ? ' / m²' : ''})</span></div>
                     <p class="mt-2 text-sm text-slate-600 flex items-center gap-2">
                         <i class="fa-solid fa-location-dot text-amber-500"></i> ${p.location}
                     </p>
@@ -821,9 +853,80 @@
 
         function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
 
+        let uploadedImages = [];
+
+        function renderImagePreviews() {
+            const grid = document.getElementById('imagePreviewGrid');
+            if (!grid) return;
+            grid.innerHTML = uploadedImages.map((src, i) => `
+                <div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100 group">
+                    <img src="${src}" alt="Preview ${i + 1}" class="w-full h-full object-cover">
+                    ${i === 0 ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 bg-navy-950/80 text-gold-400 text-[9px] font-bold rounded">Cover</span>` : ''}
+                    <button type="button" onclick="removeUploadedImage(${i})" class="absolute top-1 right-1 w-5 h-5 bg-red-600 hover:bg-red-700 text-white rounded-full text-[10px] flex items-center justify-center shadow" title="Hapus foto">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeUploadedImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleImageFileSelect(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const remaining = 5 - uploadedImages.length;
+            if (remaining <= 0) {
+                showToast('Maksimal 5 foto per listing.', 'info');
+                e.target.value = '';
+                return;
+            }
+            const status = document.getElementById('uploadImageStatus');
+            if (status) status.textContent = 'Mengompresi foto, mohon tunggu sebentar...';
+            try {
+                const toProcess = files.slice(0, remaining);
+                for (const file of toProcess) {
+                    const compressed = await compressImageFile(file);
+                    uploadedImages.push(compressed);
+                }
+                renderImagePreviews();
+                if (status) status.textContent = `${uploadedImages.length} / 5 foto siap disimpan.`;
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal membaca salah satu file foto.', 'info');
+                if (status) status.textContent = 'Foto otomatis dikompresi agar hemat & cepat dimuat di HP pembeli.';
+            }
+            e.target.value = '';
+        }
+
         function openFormModal(id = null) {
             const form = document.getElementById('propertyForm');
             form.reset();
+            uploadedImages = [];
             if (id) {
                 const p = properties.find(item => item.id === id);
                 if (!p) return;
@@ -845,12 +948,16 @@
                 document.getElementById('payCash').checked = pays.includes('Cash');
                 document.getElementById('payKPR').checked = pays.includes('KPR');
                 const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
-                document.getElementById('propImages').value = imgs.join(', ');
+                uploadedImages = imgs.filter(url => typeof url === 'string' && url.trim() !== '').slice(0, 5);
+                renderImagePreviews();
+                document.getElementById('uploadImageStatus').textContent = uploadedImages.length > 0 ? `${uploadedImages.length} / 5 foto siap disimpan.` : 'Foto pertama otomatis menjadi foto utama (cover).';
                 document.getElementById('propDesc').value = p.description || '';
             } else {
                 document.getElementById('formModalTitle').textContent = 'Tambah Listing Baru';
                 document.getElementById('propId').value = '';
                 document.getElementById('payCash').checked = true;
+                renderImagePreviews();
+                document.getElementById('uploadImageStatus').textContent = 'Foto pertama otomatis menjadi foto utama (cover).';
             }
             document.getElementById('formModal').classList.remove('hidden');
         }
@@ -867,11 +974,7 @@
             if (document.getElementById('payKPR').checked) payment.push('KPR');
             if (payment.length === 0) payment.push('Cash');
 
-            const images = document.getElementById('propImages').value
-                .split(',')
-                .map(s => s.trim())
-                .filter(Boolean)
-                .slice(0, 5);
+            const images = uploadedImages.slice(0, 5);
 
             const existing = properties.find(item => item.id === id);
             const data = {
@@ -964,9 +1067,9 @@
             setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
-        document.getElementById('typeFilter').addEventListener('change', renderProperties);
-        document.getElementById('areaFilter').addEventListener('change', renderProperties);
-        document.getElementById('priceFilter').addEventListener('change', renderProperties);
+        document.getElementById('typeFilter')?.addEventListener('change', renderProperties);
+        document.getElementById('areaFilter')?.addEventListener('change', renderProperties);
+        document.getElementById('priceFilter')?.addEventListener('change', renderProperties);
         window.addEventListener('click', (e) => {
             if (e.target === document.getElementById('detailModal')) closeDetailModal();
             if (e.target === document.getElementById('loginModal')) closeLoginModal();

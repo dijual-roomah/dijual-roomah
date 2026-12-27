@@ -627,7 +627,7 @@
 
                 return `
                 <article class="bg-white rounded-xl sm:rounded-2xl border ${isFeaturedSlot ? 'border-gold-500/70 ring-1 ring-gold-500/30' : (p.sold ? 'border-red-200 opacity-90' : 'border-slate-200/80')} overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
-                    <div class="relative ${isFeaturedSlot ? 'h-32 sm:h-44' : 'h-36 sm:h-52'} w-full overflow-hidden cursor-pointer" onclick="openDetailModal('${p.id}')">
+                    <div class="relative ${isFeaturedSlot ? 'h-44 sm:h-48' : 'h-48 sm:h-56'} w-full overflow-hidden cursor-pointer" onclick="openDetailModal('${p.id}')">
                         ${mediaHTML}
                         ${imgs.length > 1 ? `<div class="absolute top-2 right-2 z-20 bg-navy-950/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md"><i class="fa-regular fa-images mr-1"></i>${imgs.length}</div>` : ''}
                         ${p.sold ? `

@@ -814,14 +814,6 @@
                     ` : ''}
                 </div>
                 <div class="p-6">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="px-3 py-1 rounded-lg text-xs font-bold ${getTypeBadgeClass(p.type)}">${p.type}</span>
-                        <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">${p.area}</span>
-                        <span class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white">${p.certificate || 'SHM'}</span>
-                        ${showCondition ? `<span class="px-3 py-1 rounded-lg text-xs font-bold ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
-                        ${pPayments.map(pay => `<span class="px-3 py-1 rounded-lg text-xs font-bold bg-gold-500 text-navy-950">${pay}</span>`).join('')}
-                        <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">Range: ${p.priceRange || '-'}</span>
-                    </div>
                     <h2 class="text-xl sm:text-2xl font-bold text-navy-900 leading-snug">${p.title}</h2>
                     <div class="mt-2 text-2xl font-extrabold text-amber-600">${formatRupiahShort(p.price)}${p.type === 'Tanah' ? ' <span class="text-sm font-bold text-amber-700">/ m²</span>' : ''} <span class="text-xs font-normal text-slate-400">(${formatRupiahFull(p.price)}${p.type === 'Tanah' ? ' / m²' : ''})</span></div>
                     <p class="mt-2 text-sm text-slate-600 flex items-center gap-2">

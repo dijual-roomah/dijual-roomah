@@ -385,6 +385,12 @@
                         <input type="text" id="propLocation" required placeholder="Contoh: Jl. Mulawarman Raya, Tembalang" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Badge Lokasi (Bebas Ketik)</label>
+                        <input type="text" id="propLocationBadge" placeholder="Contoh: Jangli / Dekat UNDIP" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sertifikat</label>
                         <select id="propCert" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                             <option value="SHM">SHM</option>
@@ -627,7 +633,7 @@
 
                 return `
                 <article class="bg-white rounded-xl sm:rounded-2xl border ${isFeaturedSlot ? 'border-gold-500/70 ring-1 ring-gold-500/30' : (p.sold ? 'border-red-200 opacity-90' : 'border-slate-200/80')} overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
-                    <div class="relative ${isFeaturedSlot ? 'h-44 sm:h-48' : 'h-48 sm:h-56'} w-full overflow-hidden cursor-pointer" onclick="openDetailModal('${p.id}')">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden cursor-pointer" onclick="openDetailModal('${p.id}')">
                         ${mediaHTML}
                         ${imgs.length > 1 ? `<div class="absolute top-2 right-2 z-20 bg-navy-950/75 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md"><i class="fa-regular fa-images mr-1"></i>${imgs.length}</div>` : ''}
                         ${p.sold ? `
@@ -637,8 +643,7 @@
                         ` : ''}
                         <div class="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-20">
                             ${isFeaturedSlot ? `<span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-pink-500 text-white shadow-sm"><i class="fa-solid fa-star mr-0.5"></i>TERBAIK</span>` : ''}
-                            <span class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getTypeBadgeClass(p.type)}">${p.type}</span>
-                            ${showCondition ? `<span class="inline-block px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm ${getConditionBadgeClass(p.condition)}">${getConditionLabel(p.condition)}</span>` : ''}
+                            ${p.locationBadge ? `<span class="inline-block px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[9px] sm:text-xs font-bold shadow-sm bg-white/95 text-navy-900"><i class="fa-solid fa-location-dot text-amber-500 mr-1"></i>${p.locationBadge}</span>` : ''}
                         </div>
                         <div class="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-2 z-20">
                             <div class="bg-navy-950/85 backdrop-blur-sm text-amber-400 px-2 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-extrabold shadow">
@@ -658,7 +663,7 @@
 
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-2 sm:mt-4 pt-2 sm:pt-3 border-t border-slate-100 text-[10px] sm:text-xs font-medium text-slate-600">
                             ${p.lt ? `<span class="flex items-center gap-1"><i class="fa-solid fa-vector-square text-slate-400"></i> ${p.lt}m²</span>` : ''}
-                            ${p.lb ? `<span class="hidden sm:flex items-center gap-1"><i class="fa-solid fa-ruler-combined text-slate-400"></i> LB ${p.lb} m²</span>` : ''}
+                            ${p.lb ? `<span class="flex items-center gap-1"><i class="fa-solid fa-ruler-combined text-slate-400"></i> LB ${p.lb} m²</span>` : ''}
                             ${p.kt ? `<span class="flex items-center gap-1"><i class="fa-solid fa-bed text-slate-400"></i> ${p.kt}KT</span>` : ''}
                             ${p.km ? `<span class="flex items-center gap-1"><i class="fa-solid fa-bath text-slate-400"></i> ${p.km}KM</span>` : ''}
                         </div>
@@ -931,6 +936,7 @@
                 document.getElementById('propPrice').value = p.price || '';
                 document.getElementById('propPriceRange').value = p.priceRange || '< 499 Juta';
                 document.getElementById('propLocation').value = p.location || '';
+                document.getElementById('propLocationBadge').value = p.locationBadge || '';
                 document.getElementById('propCert').value = p.certificate || 'SHM';
                 document.getElementById('propLT').value = p.lt || '';
                 document.getElementById('propLB').value = p.lb || '';
@@ -948,6 +954,7 @@
             } else {
                 document.getElementById('formModalTitle').textContent = 'Tambah Listing Baru';
                 document.getElementById('propId').value = '';
+                document.getElementById('propLocationBadge').value = '';
                 document.getElementById('payCash').checked = true;
                 renderImagePreviews();
                 document.getElementById('uploadImageStatus').textContent = 'Foto pertama otomatis menjadi foto utama (cover).';
@@ -978,6 +985,7 @@
                 price: Number(document.getElementById('propPrice').value),
                 priceRange: document.getElementById('propPriceRange').value,
                 location: document.getElementById('propLocation').value.trim(),
+                locationBadge: document.getElementById('propLocationBadge').value.trim(),
                 certificate: document.getElementById('propCert').value,
                 lt: Number(document.getElementById('propLT').value) || 0,
                 lb: Number(document.getElementById('propLB').value) || 0,

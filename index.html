@@ -90,6 +90,10 @@
                 <span>Mode Admin Aktif — Perubahan otomatis tersimpan ke Firebase.</span>
             </div>
             <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
+                <button onclick="openBuyerDashboard()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Data Buyer</span>
+                </button>
                 <button onclick="openFormModal()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
                     <i class="fa-solid fa-plus"></i>
                     <span>Tambah Listing</span>
@@ -472,13 +476,154 @@
         <span id="toastMessage">Berhasil!</span>
     </div>
 
+    <!-- Modal Dashboard Data Buyer (CRM Admin) -->
+    <div id="buyerDashboardModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-[96vw] max-h-[94vh] flex flex-col relative modal-animate overflow-hidden">
+            <div class="bg-navy-900 text-white px-5 py-4 flex flex-wrap justify-between items-center gap-3 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-address-book"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold leading-tight">Dashboard Data Buyer (Khusus Admin)</h3>
+                        <p class="text-[11px] text-gold-400">Tersinkron ke Firebase • Dikelompokkan otomatis per minggu (Week 1, Week 2, dst.)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openBuyerFormModal()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Tambah Buyer</span>
+                    </button>
+                    <button type="button" onclick="closeBuyerDashboard()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Minggu & Pencarian -->
+            <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <label for="buyerWeekFilter" class="text-xs font-bold text-slate-600 uppercase">Filter Minggu:</label>
+                    <select id="buyerWeekFilter" onchange="renderBuyersTable()" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="Semua">Semua Minggu</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <input type="text" id="buyerSearchInput" oninput="renderBuyersTable()" placeholder="Cari nama / WA / minat lokasi..." class="w-full sm:w-64 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <span id="buyerTotalCount" class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400 text-[11px] font-bold whitespace-nowrap">0 Buyer</span>
+                </div>
+            </div>
+
+            <!-- Tabel Data Buyer (11 Kolom) -->
+            <div class="overflow-auto flex-grow p-4">
+                <div id="buyerTableContainer" class="space-y-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Tambah / Edit Data Buyer -->
+    <div id="buyerFormModal" class="hidden fixed inset-0 z-[55] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto relative modal-animate">
+            <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center z-10">
+                <h3 id="buyerFormTitle" class="text-lg font-extrabold text-navy-900">Tambah Data Buyer</h3>
+                <button type="button" onclick="closeBuyerFormModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="buyerForm" onsubmit="handleSaveBuyer(event)" class="p-6 space-y-4">
+                <input type="hidden" id="buyerId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">1. Nama Buyer *</label>
+                        <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">2. Nomor WA Buyer *</label>
+                        <input type="text" id="buyerWA" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">3. Minat Lokasi (Pilih dari Listing) *</label>
+                    <select id="buyerInterestSelect" onchange="handleBuyerInterestSelect()" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="">-- Pilih Listing --</option>
+                    </select>
+                    <input type="text" id="buyerInterestCustom" placeholder="Ketik minat lokasi / properti lain..." class="hidden mt-2 w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">4. Kontak Pertama (Tgl, Bln, Thn) *</label>
+                        <input type="date" id="buyerFirstContact" required onchange="updateWeekPreview()" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <p id="buyerWeekPreview" class="text-[11px] font-bold text-emerald-700 mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">5. Keterangan Kontak Pertama</label>
+                        <textarea id="buyerFirstContactNote" rows="2" placeholder="Catatan chat / respon awal buyer..." class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-amber-50/50 p-3.5 rounded-xl border border-amber-200/70">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">6. Rencana Survey (Pukul, Tgl, Bln, Thn)</label>
+                        <input type="datetime-local" id="buyerSurveyPlan" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">7. Keterangan Rencana Survey</label>
+                        <textarea id="buyerSurveyPlanNote" rows="2" placeholder="Titik kumpul, permintaan khusus, dll..." class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-200/70">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">8. Realisasi Survey (Pukul, Tgl, Bln, Thn)</label>
+                        <input type="datetime-local" id="buyerSurveyActual" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">9. Keterangan Realisasi Survey</label>
+                        <textarea id="buyerSurveyActualNote" rows="2" placeholder="Hasil survei, minat/negosiasi buyer..." class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        <div class="mt-2">
+                            <label for="buyerSurveyPhotoInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold rounded-lg cursor-pointer transition">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>Upload Foto Survei</span>
+                            </label>
+                            <input type="file" id="buyerSurveyPhotoInput" accept="image/*" onchange="handleBuyerPhotoSelect(event)" class="hidden">
+                            <div id="buyerPhotoPreview" class="mt-2 empty:hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">10. Budget Listing</label>
+                        <input type="text" id="buyerBudget" placeholder="Contoh: Rp 750 Juta - Rp 900 Juta" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">11. Keterangan Akhir / Follow Up</label>
+                        <textarea id="buyerFinalNote" rows="2" placeholder="Status akhir, jadwal follow up berikutnya..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeBuyerFormModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm shadow transition">Simpan Data Buyer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         const STORAGE_KEY = 'dijual_roomah_properties_v2';
         const FIREBASE_DB_URL = 'https://dijual-roomah-default-rtdb.asia-southeast1.firebasedatabase.app/properties.json';
+        const BUYERS_STORAGE_KEY = 'dijual_roomah_buyers_v1';
+        const FIREBASE_BUYERS_URL = 'https://dijual-roomah-default-rtdb.asia-southeast1.firebasedatabase.app/buyers.json';
         const ADMIN_USERNAME = 'AlhamdulillahYaAllah';
         const ADMIN_PASSWORD = 'SayangPapa120553';
         let isAdmin = false;
         let properties = [];
+        let buyers = [];
+        let currentBuyerPhoto = '';
 
         async function loadProperties() {
             try {
@@ -543,15 +688,7 @@
         }
 
         function getConditionBadgeClass(condition) {
-            switch (condition) {
-                case 'Baru':
-                case 'Siap Huni':
-                case 'Inden':
-                case 'Second':
-                    return 'bg-emerald-600 text-white';
-                default:
-                    return 'bg-emerald-600 text-white';
-            }
+            return 'bg-emerald-600 text-white';
         }
 
         function getConditionLabel(condition) {
@@ -597,12 +734,9 @@
                 return matchType && matchArea && matchPrice;
             });
 
-            // Helper membuat HTML kartu properti
             const buildCardHTML = (p, isFeaturedSlot = false) => {
                 const waText = encodeURIComponent(`Halo DIJUAL ROOMAH, saya tertarik dengan properti:\n\n*${p.title}*\nHarga: ${formatRupiahShort(p.price)}\nArea: ${p.area}\n\nBoleh minta informasi lebih lanjut?`);
                 const waLink = `https://wa.me/6285276009090?text=${waText}`;
-                const isHouseOrKos = p.type === 'Rumah Tinggal' || p.type === 'Rumah Kos';
-                const showCondition = isHouseOrKos && p.condition;
                 const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images.slice(0, 5) : (p.image ? [p.image] : []);
                 const coverImg = imgs[0] || '';
 
@@ -1067,7 +1201,381 @@
             if (e.target === document.getElementById('detailModal')) closeDetailModal();
             if (e.target === document.getElementById('loginModal')) closeLoginModal();
             if (e.target === document.getElementById('formModal')) closeFormModal();
+            if (e.target === document.getElementById('buyerDashboardModal')) closeBuyerDashboard();
+            if (e.target === document.getElementById('buyerFormModal')) closeBuyerFormModal();
         });
+
+        // --- MANAJEMEN DATA BUYER (CRM ADMIN) ---
+        async function loadBuyers() {
+            try {
+                const res = await fetch(FIREBASE_BUYERS_URL);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) {
+                        buyers = data;
+                        localStorage.setItem(BUYERS_STORAGE_KEY, JSON.stringify(buyers));
+                        renderBuyersTable();
+                        return;
+                    } else if (data && typeof data === 'object') {
+                        buyers = Object.values(data);
+                        localStorage.setItem(BUYERS_STORAGE_KEY, JSON.stringify(buyers));
+                        renderBuyersTable();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal memuat data buyer dari Firebase:', err);
+            }
+            const saved = localStorage.getItem(BUYERS_STORAGE_KEY);
+            if (saved) {
+                try { buyers = JSON.parse(saved); } catch (e) { buyers = []; }
+            }
+            renderBuyersTable();
+        }
+
+        async function saveBuyersToFirebase() {
+            localStorage.setItem(BUYERS_STORAGE_KEY, JSON.stringify(buyers));
+            try {
+                const res = await fetch(FIREBASE_BUYERS_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(buyers)
+                });
+                if (!res.ok) throw new Error('Gagal menyimpan data buyer ke Firebase');
+            } catch (err) {
+                console.error('Error simpan buyer Firebase:', err);
+                showToast('Data buyer tersimpan lokal (gagal sync ke server).', 'info');
+            }
+        }
+
+        function getWeekNumberInfo(dateStr) {
+            if (!dateStr) return { weekLabel: 'Tanpa Tanggal', weekNumber: 0, monthYear: '' };
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return { weekLabel: 'Tanpa Tanggal', weekNumber: 0, monthYear: '' };
+            const year = d.getFullYear();
+            const startOfYear = new Date(year, 0, 1);
+            const pastDays = Math.floor((d - startOfYear) / 86400000);
+            const weekNumber = Math.floor((pastDays + startOfYear.getDay()) / 7) + 1;
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return {
+                weekLabel: `week ${weekNumber}`,
+                weekNumber,
+                monthYear: `${monthNames[d.getMonth()]} ${year}`
+            };
+        }
+
+        function formatDateIndo(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return dateStr;
+            return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        function formatDateTimeIndo(dtStr) {
+            if (!dtStr) return '-';
+            const d = new Date(dtStr);
+            if (isNaN(d.getTime())) return dtStr;
+            const tgl = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            const jam = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            return `Pukul ${jam}, ${tgl}`;
+        }
+
+        function updateWeekPreview() {
+            const val = document.getElementById('buyerFirstContact')?.value;
+            const preview = document.getElementById('buyerWeekPreview');
+            if (!preview) return;
+            if (!val) { preview.textContent = ''; return; }
+            const info = getWeekNumberInfo(val);
+            preview.textContent = `Otomatis masuk kelompok: "${info.weekLabel}" (${info.monthYear})`;
+        }
+
+        function populateListingOptions() {
+            const sel = document.getElementById('buyerInterestSelect');
+            if (!sel) return;
+            const currentVal = sel.value;
+            sel.innerHTML = `<option value="">-- Pilih Listing --</option>` +
+                properties.map(p => {
+                    const label = `${p.title} (${p.area})`;
+                    return `<option value="${label.replace(/"/g, '&quot;')}">${label}</option>`;
+                }).join('') +
+                `<option value="__LAINNYA__">+ Lainnya (Ketik Manual)</option>`;
+            if (currentVal) sel.value = currentVal;
+        }
+
+        function handleBuyerInterestSelect() {
+            const sel = document.getElementById('buyerInterestSelect');
+            const customInput = document.getElementById('buyerInterestCustom');
+            if (!sel || !customInput) return;
+            if (sel.value === '__LAINNYA__') {
+                customInput.classList.remove('hidden');
+                customInput.required = true;
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.required = false;
+                customInput.value = '';
+            }
+        }
+
+        function openBuyerDashboard() {
+            if (!isAdmin) return;
+            populateListingOptions();
+            loadBuyers();
+            document.getElementById('buyerDashboardModal').classList.remove('hidden');
+        }
+
+        function closeBuyerDashboard() {
+            document.getElementById('buyerDashboardModal').classList.add('hidden');
+        }
+
+        function renderBuyerPhotoPreview() {
+            const box = document.getElementById('buyerPhotoPreview');
+            if (!box) return;
+            if (!currentBuyerPhoto) { box.innerHTML = ''; return; }
+            box.innerHTML = `
+                <div class="relative inline-block">
+                    <img src="${currentBuyerPhoto}" alt="Foto Survei" class="h-20 w-auto rounded-lg border border-slate-300 object-cover shadow-sm">
+                    <button type="button" onclick="currentBuyerPhoto=''; renderBuyerPhotoPreview();" class="absolute -top-2 -right-2 w-5 h-5 bg-red-600 text-white rounded-full text-[10px] flex items-center justify-center shadow">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        async function handleBuyerPhotoSelect(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+                currentBuyerPhoto = await compressImageFile(file, 800, 0.7);
+                renderBuyerPhotoPreview();
+            } catch (err) {
+                showToast('Gagal memproses foto survei.', 'info');
+            }
+            e.target.value = '';
+        }
+
+        function openBuyerFormModal(id = null) {
+            populateListingOptions();
+            const form = document.getElementById('buyerForm');
+            form.reset();
+            currentBuyerPhoto = '';
+            const sel = document.getElementById('buyerInterestSelect');
+            const customInput = document.getElementById('buyerInterestCustom');
+            customInput.classList.add('hidden');
+            customInput.required = false;
+            customInput.value = '';
+            if (id) {
+                const b = buyers.find(item => item.id === id);
+                if (!b) return;
+                document.getElementById('buyerFormTitle').textContent = 'Update Data Buyer';
+                document.getElementById('buyerId').value = b.id;
+                document.getElementById('buyerName').value = b.name || '';
+                document.getElementById('buyerWA').value = b.wa || '';
+                const interestVal = b.interest || '';
+                const hasOption = Array.from(sel.options).some(opt => opt.value === interestVal && opt.value !== '__LAINNYA__');
+                if (hasOption || !interestVal) {
+                    sel.value = interestVal;
+                } else {
+                    sel.value = '__LAINNYA__';
+                    customInput.classList.remove('hidden');
+                    customInput.required = true;
+                    customInput.value = interestVal;
+                }
+                document.getElementById('buyerFirstContact').value = b.firstContactDate || '';
+                document.getElementById('buyerFirstContactNote').value = b.firstContactNote || '';
+                document.getElementById('buyerSurveyPlan').value = b.surveyPlan || '';
+                document.getElementById('buyerSurveyPlanNote').value = b.surveyPlanNote || '';
+                document.getElementById('buyerSurveyActual').value = b.surveyActual || '';
+                document.getElementById('buyerSurveyActualNote').value = b.surveyActualNote || '';
+                currentBuyerPhoto = b.surveyActualPhoto || '';
+                document.getElementById('buyerBudget').value = b.budget || '';
+                document.getElementById('buyerFinalNote').value = b.finalNote || '';
+            } else {
+                document.getElementById('buyerFormTitle').textContent = 'Tambah Data Buyer';
+                document.getElementById('buyerId').value = '';
+                document.getElementById('buyerFirstContact').value = new Date().toISOString().split('T')[0];
+            }
+            updateWeekPreview();
+            renderBuyerPhotoPreview();
+            document.getElementById('buyerFormModal').classList.remove('hidden');
+        }
+
+        function closeBuyerFormModal() {
+            document.getElementById('buyerFormModal').classList.add('hidden');
+        }
+
+        function handleSaveBuyer(e) {
+            e.preventDefault();
+            const id = document.getElementById('buyerId').value || 'buyer_' + Date.now();
+            const firstContactDate = document.getElementById('buyerFirstContact').value;
+            const weekInfo = getWeekNumberInfo(firstContactDate);
+            const selVal = document.getElementById('buyerInterestSelect').value;
+            const interest = selVal === '__LAINNYA__'
+                ? document.getElementById('buyerInterestCustom').value.trim()
+                : selVal;
+
+            const data = {
+                id,
+                name: document.getElementById('buyerName').value.trim(),
+                wa: document.getElementById('buyerWA').value.trim(),
+                interest,
+                firstContactDate,
+                weekLabel: weekInfo.weekLabel,
+                weekNumber: weekInfo.weekNumber,
+                firstContactNote: document.getElementById('buyerFirstContactNote').value.trim(),
+                surveyPlan: document.getElementById('buyerSurveyPlan').value,
+                surveyPlanNote: document.getElementById('buyerSurveyPlanNote').value.trim(),
+                surveyActual: document.getElementById('buyerSurveyActual').value,
+                surveyActualNote: document.getElementById('buyerSurveyActualNote').value.trim(),
+                surveyActualPhoto: currentBuyerPhoto,
+                budget: document.getElementById('buyerBudget').value.trim(),
+                finalNote: document.getElementById('buyerFinalNote').value.trim()
+            };
+
+            const idx = buyers.findIndex(item => item.id === id);
+            if (idx >= 0) {
+                buyers[idx] = data;
+                showToast('Data buyer berhasil diperbarui!', 'success');
+            } else {
+                buyers.unshift(data);
+                showToast(`Data buyer ditambahkan ke "${weekInfo.weekLabel}"!`, 'success');
+            }
+
+            saveBuyersToFirebase();
+            closeBuyerFormModal();
+            renderBuyersTable();
+        }
+
+        function deleteBuyer(id) {
+            buyers = buyers.filter(item => item.id !== id);
+            saveBuyersToFirebase();
+            renderBuyersTable();
+            showToast('Data buyer berhasil dihapus.', 'info');
+        }
+
+        function renderBuyersTable() {
+            const container = document.getElementById('buyerTableContainer');
+            const weekFilterEl = document.getElementById('buyerWeekFilter');
+            const searchQuery = (document.getElementById('buyerSearchInput')?.value || '').toLowerCase().trim();
+            const countBadge = document.getElementById('buyerTotalCount');
+            if (!container || !weekFilterEl) return;
+
+            const currentFilter = weekFilterEl.value || 'Semua';
+            const uniqueWeeks = [...new Set(buyers.map(b => b.weekLabel || getWeekNumberInfo(b.firstContactDate).weekLabel))]
+                .sort((a, b) => {
+                    const na = parseInt(a.replace(/\D/g, ''), 10) || 0;
+                    const nb = parseInt(b.replace(/\D/g, ''), 10) || 0;
+                    return nb - na;
+                });
+
+            weekFilterEl.innerHTML = `<option value="Semua">Semua Minggu</option>` +
+                uniqueWeeks.map(w => `<option value="${w}" ${w === currentFilter ? 'selected' : ''}>${w}</option>`).join('');
+
+            const filtered = buyers.filter(b => {
+                const wLabel = b.weekLabel || getWeekNumberInfo(b.firstContactDate).weekLabel;
+                const matchWeek = currentFilter === 'Semua' || wLabel === currentFilter;
+                const matchSearch = !searchQuery ||
+                    (b.name || '').toLowerCase().includes(searchQuery) ||
+                    (b.wa || '').toLowerCase().includes(searchQuery) ||
+                    (b.interest || '').toLowerCase().includes(searchQuery);
+                return matchWeek && matchSearch;
+            });
+
+            if (countBadge) countBadge.textContent = `${filtered.length} Buyer`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-users-slash text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-700">Belum ada data buyer</p>
+                        <p class="text-xs text-slate-500 mt-1">Klik tombol <b>"Tambah Buyer"</b> di kanan atas untuk mulai mencatat.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Kelompokkan berdasarkan weekLabel
+            const groups = {};
+            filtered.forEach(b => {
+                const wLabel = b.weekLabel || getWeekNumberInfo(b.firstContactDate).weekLabel;
+                if (!groups[wLabel]) groups[wLabel] = [];
+                groups[wLabel].push(b);
+            });
+
+            const sortedGroupKeys = Object.keys(groups).sort((a, b) => {
+                const na = parseInt(a.replace(/\D/g, ''), 10) || 0;
+                const nb = parseInt(b.replace(/\D/g, ''), 10) || 0;
+                return nb - na;
+            });
+
+            container.innerHTML = sortedGroupKeys.map(weekKey => {
+                const rows = groups[weekKey].map(b => {
+                    const cleanWA = (b.wa || '').replace(/\D/g, '').replace(/^0/, '62');
+                    return `
+                    <tr class="hover:bg-amber-50/40 border-b border-slate-200 align-top text-xs">
+                        <td class="p-2.5 font-bold text-navy-900 whitespace-nowrap">${b.name || '-'}</td>
+                        <td class="p-2.5 whitespace-nowrap">
+                            ${b.wa ? `<a href="https://wa.me/${cleanWA}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-semibold"><i class="fa-brands fa-whatsapp mr-1"></i>${b.wa}</a>` : '-'}
+                        </td>
+                        <td class="p-2.5 min-w-[160px]">${b.interest || '-'}</td>
+                        <td class="p-2.5 whitespace-nowrap">${formatDateIndo(b.firstContactDate)}</td>
+                        <td class="p-2.5 min-w-[140px] whitespace-pre-line text-slate-600">${b.firstContactNote || '-'}</td>
+                        <td class="p-2.5 whitespace-nowrap">${formatDateTimeIndo(b.surveyPlan)}</td>
+                        <td class="p-2.5 min-w-[140px] whitespace-pre-line text-slate-600">${b.surveyPlanNote || '-'}</td>
+                        <td class="p-2.5 whitespace-nowrap">${formatDateTimeIndo(b.surveyActual)}</td>
+                        <td class="p-2.5 min-w-[160px] text-slate-600">
+                            <div class="whitespace-pre-line">${b.surveyActualNote || '-'}</div>
+                            ${b.surveyActualPhoto ? `<a href="${b.surveyActualPhoto}" target="_blank" class="inline-block mt-1.5"><img src="${b.surveyActualPhoto}" alt="Bukti Survei" class="h-14 w-auto rounded-lg border border-slate-300 object-cover hover:opacity-80 transition"></a>` : ''}
+                        </td>
+                        <td class="p-2.5 whitespace-nowrap font-semibold text-amber-700">${b.budget || '-'}</td>
+                        <td class="p-2.5 min-w-[140px] whitespace-pre-line text-slate-600">${b.finalNote || '-'}</td>
+                        <td class="p-2.5 whitespace-nowrap sticky right-0 bg-white border-l border-slate-200">
+                            <div class="flex flex-col gap-1">
+                                <button type="button" onclick="openBuyerFormModal('${b.id}')" class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-bold text-[11px] transition">
+                                    <i class="fa-solid fa-pen mr-1"></i>Update
+                                </button>
+                                <button type="button" onclick="deleteBuyer('${b.id}')" class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 font-bold text-[11px] transition">
+                                    <i class="fa-solid fa-trash mr-1"></i>Hapus
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    `;
+                }).join('');
+
+                return `
+                <div class="rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="bg-navy-900 text-gold-400 px-4 py-2 flex justify-between items-center">
+                        <span class="text-xs font-extrabold uppercase tracking-wider"><i class="fa-regular fa-calendar-days mr-1.5"></i>${weekKey}</span>
+                        <span class="text-[11px] font-semibold text-white/80">${groups[weekKey].length} buyer</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-100 text-[10px] font-extrabold text-slate-600 uppercase border-b border-slate-200">
+                                <tr>
+                                    <th class="p-2.5 whitespace-nowrap">1. Nama Buyer</th>
+                                    <th class="p-2.5 whitespace-nowrap">2. No WA Buyer</th>
+                                    <th class="p-2.5 whitespace-nowrap">3. Minat Lokasi</th>
+                                    <th class="p-2.5 whitespace-nowrap">4. Kontak Pertama</th>
+                                    <th class="p-2.5 whitespace-nowrap">5. Keterangan</th>
+                                    <th class="p-2.5 whitespace-nowrap">6. Rencana Survey</th>
+                                    <th class="p-2.5 whitespace-nowrap">7. Keterangan</th>
+                                    <th class="p-2.5 whitespace-nowrap">8. Realisasi Survey</th>
+                                    <th class="p-2.5 whitespace-nowrap">9. Keterangan & Foto</th>
+                                    <th class="p-2.5 whitespace-nowrap">10. Budget Listing</th>
+                                    <th class="p-2.5 whitespace-nowrap">11. Keterangan</th>
+                                    <th class="p-2.5 whitespace-nowrap sticky right-0 bg-slate-100 border-l border-slate-200">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-slate-100">
+                                ${rows}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
 
         loadProperties();
     </script>
